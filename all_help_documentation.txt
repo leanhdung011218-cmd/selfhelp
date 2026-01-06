@@ -1,57 +1,152 @@
-================================================================================
-TELEGRAM USERBOT PLUGINS - HELP DOCUMENTATION
-================================================================================
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                              TELEGRAM USERBOT - COMPLETE AI KNOWLEDGE BASE                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+VERSION: 3.0 ULTIMATE
+PURPOSE: Enable AI to answer ANY question about userbot functionality
+COVERAGE: All 40 plugins with complete specifications
+FORMAT: Question-answerable structured data
+
+========================================================================================================================
+QUICK REFERENCE INDEX
+========================================================================================================================
+
+[COMMUNICATION]
+  • broadcast.py                   - پخش
+  • monshi.py                      - منشی
+
+[FUN]
+  • enemy.py                       - دشمن
+
+[MEDIA]
+  • sticker_stealer.py             - استیکر دزد
+
+[MODERATION]
+  • admin_actions.py               - مدیریت گروه
+  • anti_betrayal.py               - ضد خیانت ادمین
+  • mute.py                        - سکوت
+
+[SECURITY]
+  • anti_login.py                  - ضد ورود
+
+[TOOLS]
+  • spam.py                        - اسپم
+
+[UTILITY]
+  • aichat.py                      - هوش مصنوعی
+  • arz.py                         - ارز
+  • auto_bio.py                    - بیو خودکار
+  • auto_comment.py                - کامنت خودکار
+  • auto_read.py                   - اتو‌خواندن
+  • custom_answers.py              - پاسخ‌های آماده
+  • fake_actions.py                - اکشن فیک
+  • farsi_ai_assistant.py          - دستیار هوشمند فارسی
+  • help.py                        - راهنما
+  • instagram.py                   - اینستاگرام
+  • masstag.py                     - تگ دسته‌جمعی
+  • ocr.py                         - OCR
+  • online.py                      - آنلاین
+  • panel.py                       - پنل کنترل
+  • perfect_score.py               - امتیاز کامل
+  • ping.py                        - پینگ
+  • save_media.py                  - ذخیره مدیا
+  • save_ttl_media.py              - سیو عکس تایمردار
+  • song.py                        - آهنگ
+  • story_downloader.py            - دانلود استوری
+  • tabchi.py                      - تبچی
+  • text_format.py                 - فرمت متن
+  • tiktok.py                      - تیک‌تاک
+  • time_date.py                   - زمان و تاریخ
+  • timename.py                    - نام زمانی
+  • voice_player.py                - پخش موسیقی ویس
+  • youtube.py                     - یوتیوب
+
+[امنیت]
+  • force_join.py                  - قفل کانال
+  • ghost_tracker.py               - رصدگر پیام‌های حذف‌شده
+  • pm_lock.py                     - قفل پیام
+
+[مدیریت]
+  • auto_accept.py                 - پذیرش خودکار
+
+========================================================================================================================
 
 
-================================================================================
-FILE: admin_actions.py
-================================================================================
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: ADMIN_ACTIONS                                                                                                 ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-FARSI NAME: مدیریت گروه
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        admin_actions.py
+Display Name:       مدیریت گروه
+Category:           moderation
+Total Commands:     8
+Command Patterns:   ['^[./](?:ban|بن)(?:\\s+([\\s\\S]+))?$', '^[./](?:unban|آنبن)(?:\\s+([\\s\\S]+))?$', '^[./](?:kick|کیک)(?:\\s+([\\s\\S]+))?$']
 
-CATEGORY: moderation
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-USAGE:
-------------------------------------------------------------
+ENGLISH COMMANDS:
 
-  Farsi Commands:
-    .بن <کاربر> [زمان]
-      → مسدود کردن کاربر (ریپلای | آیدی | نام کاربری)
-    .آنبن <کاربر>
-      → رفع مسدودیت کاربر (آیدی | نام کاربری)
-    .کیک <کاربر>
-      → اخراج کاربر از گروه (آیدی | نام کاربری)
-    .محدود <کاربر> [زمان]
-      → محدود کردن دسترسی ارسال پیام (ریپلای | آیدی | نام کاربری)
-    .آنمحدود <کاربر>
-      → رفع محدودیت ارسال پیام (آیدی | نام کاربری)
-    .حذف کاربر <کاربر> [تعداد|همه]
-      → حذف پیام‌های یک کاربر خاص (ریپلای | آیدی | نام کاربری)
-    .حذف 50
-      → حذف تعداد مشخصی از پیام‌های آخر گروه
-    .حذف همه
-      → پاکسازی کل تاریخچه (نیاز به دسترسی)
+  ▸ .ban <user> [time]
+    Description: Ban user (reply | userid | username)
+    Syntax Note: REQUIRED parameters in < >, OPTIONAL parameters in [ ]
+    Accepts: @username, user_id, or reply to message
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
 
-  English Commands:
-    .ban <user> [time]
-      → Ban user (reply | userid | username)
-    .unban <user>
-      → Unban user (userid | username)
-    .kick <user>
-      → Kick user (userid | username)
-    .restrict <user> [time]
-      → Restrict user (reply | userid | username)
-    .unrestrict <user>
-      → Unrestrict user (userid | username)
-    .deluser <user> [limit|all]
-      → Delete user messages (reply | userid | username)
-    .del 50
-      → Delete last N messages
-    .delall
-      → Clear history
+  ▸ .unban <user>
+    Description: Unban user (userid | username)
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
 
-DESCRIPTION:
-------------------------------------------------------------
+  ▸ .kick <user>
+    Description: Kick user (userid | username)
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .restrict <user> [time]
+    Description: Restrict user (reply | userid | username)
+    Syntax Note: REQUIRED parameters in < >, OPTIONAL parameters in [ ]
+    Accepts: @username, user_id, or reply to message
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+  ▸ .unrestrict <user>
+    Description: Unrestrict user (userid | username)
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .deluser <user> [limit|all]
+    Description: Delete user messages (reply | userid | username)
+    Syntax Note: REQUIRED parameters in < >, OPTIONAL parameters in [ ], Alternative options with |
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .del 50
+    Description: Delete last N messages
+
+  ▸ .delall
+    Description: Clear history
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .بن <کاربر> [زمان]
+    توضیحات: مسدود کردن کاربر (ریپلای | آیدی | نام کاربری)
+  ▸ .آنبن <کاربر>
+    توضیحات: رفع مسدودیت کاربر (آیدی | نام کاربری)
+  ▸ .کیک <کاربر>
+    توضیحات: اخراج کاربر از گروه (آیدی | نام کاربری)
+  ▸ .محدود <کاربر> [زمان]
+    توضیحات: محدود کردن دسترسی ارسال پیام (ریپلای | آیدی | نام کاربری)
+  ▸ .آنمحدود <کاربر>
+    توضیحات: رفع محدودیت ارسال پیام (آیدی | نام کاربری)
+  ▸ .حذف کاربر <کاربر> [تعداد|همه]
+    توضیحات: حذف پیام‌های یک کاربر خاص (ریپلای | آیدی | نام کاربری)
+  ▸ .حذف 50
+    توضیحات: حذف تعداد مشخصی از پیام‌های آخر گروه
+  ▸ .حذف همه
+    توضیحات: پاکسازی کل تاریخچه (نیاز به دسترسی)
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    👮‍♂️ **مدیریت گروه**    │
 ╰─────────────────────────╯
@@ -79,60 +174,98 @@ DESCRIPTION:
 • زمان‌ها: `s` (ثانیه)، `m` (دقیقه)، `h` (ساعت)، `d` (روز)
 • مثال: `.بن @user 1d` (یک روز بن)
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MODERATION plugin
+✓ Works in: Groups and channels
+✓ Requirements: Admin permissions
+✓ Usage: Target users by replying to their messages, using @username, or user ID
 
-================================================================================
-FILE: aichat.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _notify, ban_cmd, unban_cmd, kick_cmd, restrict_cmd
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: هوش مصنوعی
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .ban <user> [time], .unban <user>, .kick <user>, .restrict <user> [time], .unrestrict <user>
 
-CATEGORY: utility
+Q: How do I use .ban <user> [time]?
+A: Ban user (reply | userid | username)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .هوش <متن>
-      → پرسش از هوش مصنوعی (متن | ریپلای به پیام | ریپلای به فایل)
-    .هوش مصنوعی <متن>
-      → دستور جایگزین (متن | ریپلای به پیام | ریپلای به فایل)
-    .هوش چت روشن
-      → فعال‌سازی چت ادامه‌دار در همین چت (حداکثر ۲ چت)
-    .هوش چت خاموش
-      → خاموش کردن چت ادامه‌دار در همین چت
-    .هوش چت وضعیت
-      → نمایش وضعیت چت‌های ادامه‌دار
-    .هوش چت پاک
-      → پاک کردن تاریخچه چت ادامه‌دار در همین چت
-    .هوش تنظیم <مدل>
-      → انتخاب مدل (Claude | Grok | GPT | Gemini)
-    .هوش ماکس روشن
-      → فعال کردن حالت نامحدود
-    .هوش ماکس خاموش
-      → غیرفعال کردن حالت نامحدود
 
-  English Commands:
-    .ai <text>
-      → Ask AI (text | reply to message | reply to file)
-    .ai chat <text>
-      → Alternative command (text | reply to message | reply to file)
-    .ai persist on
-      → Enable persistent chat in current chat (max 2 chats)
-    .ai persist off
-      → Disable persistent chat in current chat
-    .ai persist status
-      → Show persistent chat status
-    .ai persist clear
-      → Clear persistent chat history in current chat
-    .aiset <model>
-      → Choose model (Claude | Grok | GPT | Gemini)
-    .aimax on
-      → Enable unlimited mode
-    .aimax off
-      → Disable unlimited mode
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: AICHAT                                                                                                        ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        aichat.py
+Display Name:       هوش مصنوعی
+Category:           utility
+Total Commands:     5
+Command Patterns:   ['^[./](?:ai|هوش|هوش مصنوعی|هوشمصنوعی|ai chat)(?:\\s|$)([\\s\\S]*)', '^[./](?:aiset|ai set|هوش تنظیم|تنظیم هوش|هوش\u200cتنظیم|تنظیم\u200cهوش)(?:\\s|$)([\\s\\S]*)', '^[./]هوش تنظیم(?:\\s|$)([\\s\\S]*)']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .ai <text>
+    Description: Ask AI (text | reply to message | reply to file)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .ai chat <text>
+    Description: Alternative command (text | reply to message | reply to file)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .ai persist on
+    Description: Enable persistent chat in current chat (max 2 chats)
+
+  ▸ .ai persist off
+    Description: Disable persistent chat in current chat
+
+  ▸ .ai persist status
+    Description: Show persistent chat status
+
+  ▸ .ai persist clear
+    Description: Clear persistent chat history in current chat
+
+  ▸ .aiset <model>
+    Description: Choose model (Claude | Grok | GPT | Gemini)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .aimax on
+    Description: Enable unlimited mode
+
+  ▸ .aimax off
+    Description: Disable unlimited mode
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .هوش <متن>
+    توضیحات: پرسش از هوش مصنوعی (متن | ریپلای به پیام | ریپلای به فایل)
+  ▸ .هوش مصنوعی <متن>
+    توضیحات: دستور جایگزین (متن | ریپلای به پیام | ریپلای به فایل)
+  ▸ .هوش چت روشن
+    توضیحات: فعال‌سازی چت ادامه‌دار در همین چت (حداکثر ۲ چت)
+  ▸ .هوش چت خاموش
+    توضیحات: خاموش کردن چت ادامه‌دار در همین چت
+  ▸ .هوش چت وضعیت
+    توضیحات: نمایش وضعیت چت‌های ادامه‌دار
+  ▸ .هوش چت پاک
+    توضیحات: پاک کردن تاریخچه چت ادامه‌دار در همین چت
+  ▸ .هوش تنظیم <مدل>
+    توضیحات: انتخاب مدل (Claude | Grok | GPT | Gemini)
+  ▸ .هوش ماکس روشن
+    توضیحات: فعال کردن حالت نامحدود
+  ▸ .هوش ماکس خاموش
+    توضیحات: غیرفعال کردن حالت نامحدود
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    🤖 **هوش مصنوعی**    │
 ╰─────────────────────────╯
@@ -179,54 +312,111 @@ Python, JavaScript/TypeScript, Java, C/C++, C#, Go, Rust, PHP, Ruby, Kotlin, Swi
 • سقف هر چت ادامه‌دار = `۲۵` پیام
 • همزمان حداکثر `۲` چت
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is an AI ASSISTANT plugin
+✓ Works in: Any chat (DM, groups, channels)
+✓ Usage: Send command with your question or reply to messages/files
 
-================================================================================
-FILE: anti_betrayal.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _ai_read_message_file_as_text, ai_chat_cmd, ai_set_cmd, ai_set_cmd_fa_1, ai_set_cmd_fa_2
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: ضد خیانت ادمین
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .ai <text>, .ai chat <text>, .ai persist on, .ai persist off, .ai persist status
 
-CATEGORY: moderation
+Q: How do I use .ai <text>?
+A: Ask AI (text | reply to message | reply to file)
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-DESCRIPTION:
-------------------------------------------------------------
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
+
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: ANTI_BETRAYAL                                                                                                 ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        anti_betrayal.py
+Display Name:       ضد خیانت ادمین
+Category:           moderation
+Total Commands:     1
+Command Patterns:   ['^[./]abping\\s*$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 محافظت از گروه در برابر ادمین‌های خائن
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: anti_login.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _safe_respond, _send_report, antibetrayal_monitor, ab_status, ab_list
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Performance: Cached operations
 
-FARSI NAME: ضد ورود
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-CATEGORY: security
 
-USAGE:
-------------------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: ANTI_LOGIN                                                                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-  English Commands:
-    .antilogin
-      → Show status
-    .antilogin on
-      → Enable
-    .antilogin off
-      → Disable
-    .antilogin mode
-      → Toggle mode
-    .antilogin sessions
-      → Show active sessions
-    .antilogin whitelist
-      → Show whitelist
-    .antilogin whitelist+ 1
-      → Add session to whitelist
-    .antilogin check
-      → Manual session check
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        anti_login.py
+Display Name:       ضد ورود
+Category:           security
+Total Commands:     0
+Command Patterns:   []
 
-DESCRIPTION:
-------------------------------------------------------------
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .antilogin
+    Description: Show status
+
+  ▸ .antilogin on
+    Description: Enable
+
+  ▸ .antilogin off
+    Description: Disable
+
+  ▸ .antilogin mode
+    Description: Toggle mode
+
+  ▸ .antilogin sessions
+    Description: Show active sessions
+
+  ▸ .antilogin whitelist
+    Description: Show whitelist
+
+  ▸ .antilogin whitelist+ 1
+    Description: Add session to whitelist
+
+  ▸ .antilogin check
+    Description: Manual session check
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    🛡️ **ضد ورود**      │
 ╰─────────────────────────╯
@@ -247,50 +437,89 @@ DESCRIPTION:
 سشن‌های مورد اعتماد که قطع نمی‌شوند
 ⚠️ **نکته:** سشن فعلی همیشه امن است
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: arz.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: antilogin_status, antilogin_enable, antilogin_disable, antilogin_toggle_mode, antilogin_sessions
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
 
-FARSI NAME: ارز
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .antilogin, .antilogin on, .antilogin off, .antilogin mode, .antilogin sessions
 
-CATEGORY: utility
+Q: How do I use .antilogin?
+A: Show status
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .ارز
-      → نمایش خلاصه (دلار/طلا/سکه و موارد محبوب)
-    .ارز اصلی
-      → نمایش لیست ارزهای اصلی
-    .ارز فرعی
-      → نمایش نرخ ارزهای فرعی
-    .ارز <نام>
-      → جستجو (مثال: دلار | یورو | درهم)
-    .ارز پنل
-      → باز کردن پنل تعاملی (اینلاین)
-    .ارز بروزرسانی
-      → بروزرسانی فوری کش
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .arz
-      → Show highlights (USD/Gold/Coin etc.)
-    .arz main
-      → Show main currency list
-    .currency
-      → Alias for .arz
-    .arz minor
-      → Show minor currencies
-    .arz <name>
-      → Search by name (e.g., usd, euro, درهم)
-    .arz panel
-      → Open inline interactive panel
-    .arz refresh
-      → Force refresh cache
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: ARZ                                                                                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        arz.py
+Display Name:       ارز
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:arz|currency|ارز|نرخ\\s+ارز)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .arz
+    Description: Show highlights (USD/Gold/Coin etc.)
+
+  ▸ .arz main
+    Description: Show main currency list
+
+  ▸ .currency
+    Description: Alias for .arz
+
+  ▸ .arz minor
+    Description: Show minor currencies
+
+  ▸ .arz <name>
+    Description: Search by name (e.g., usd, euro, درهم)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .arz panel
+    Description: Open inline interactive panel
+
+  ▸ .arz refresh
+    Description: Force refresh cache
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .ارز
+    توضیحات: نمایش خلاصه (دلار/طلا/سکه و موارد محبوب)
+  ▸ .ارز اصلی
+    توضیحات: نمایش لیست ارزهای اصلی
+  ▸ .ارز فرعی
+    توضیحات: نمایش نرخ ارزهای فرعی
+  ▸ .ارز <نام>
+    توضیحات: جستجو (مثال: دلار | یورو | درهم)
+  ▸ .ارز پنل
+    توضیحات: باز کردن پنل تعاملی (اینلاین)
+  ▸ .ارز بروزرسانی
+    توضیحات: بروزرسانی فوری کش
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │        💱 **ارز**        │
 ╰─────────────────────────╯
@@ -312,48 +541,78 @@ DESCRIPTION:
 ├ `.arz <name>` — search
 └ `.arz refresh` — refresh cache
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: auto_accept.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: arz_handler
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: پذیرش خودکار
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .arz, .arz main, .currency, .arz minor, .arz <name>
 
-CATEGORY: مدیریت
+Q: How do I use .arz?
+A: Show highlights (USD/Gold/Coin etc.)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .پذیرش روشن
-      → فعال کردن در چت فعلی
-    .پذیرش روشن @channel
-      → فعال کردن با یوزرنیم
-    .پذیرش روشن -100123
-      → فعال کردن با آیدی
-    .پذیرش خاموش
-      → غیرفعال کردن در چت فعلی
-    .پذیرش لیست
-      → نمایش لیست چت‌های فعال
-    .پذیرش آمار
-      → نمایش آمار پذیرش‌ها
 
-  English Commands:
-    .accept on
-      → Enable in current chat
-    .accept on @channel
-      → Enable by username
-    .accept on -100123
-      → Enable by ID
-    .accept off
-      → Disable in current chat
-    .accept list
-      → Show enabled chats
-    .accept stats
-      → Show statistics
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: AUTO_ACCEPT                                                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        auto_accept.py
+Display Name:       پذیرش خودکار
+Category:           مدیریت
+Total Commands:     1
+Command Patterns:   ['^[./](?:accept|پذیرش|autoaccept|اکسپت)(?:\\s+(.*))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .accept on
+    Description: Enable in current chat
+
+  ▸ .accept on @channel
+    Description: Enable by username
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .accept on -100123
+    Description: Enable by ID
+
+  ▸ .accept off
+    Description: Disable in current chat
+
+  ▸ .accept list
+    Description: Show enabled chats
+
+  ▸ .accept stats
+    Description: Show statistics
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .پذیرش روشن
+    توضیحات: فعال کردن در چت فعلی
+  ▸ .پذیرش روشن @channel
+    توضیحات: فعال کردن با یوزرنیم
+  ▸ .پذیرش روشن -100123
+    توضیحات: فعال کردن با آیدی
+  ▸ .پذیرش خاموش
+    توضیحات: غیرفعال کردن در چت فعلی
+  ▸ .پذیرش لیست
+    توضیحات: نمایش لیست چت‌های فعال
+  ▸ .پذیرش آمار
+    توضیحات: نمایش آمار پذیرش‌ها
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │  🔄 **پذیرش خودکار**    │
 ╰─────────────────────────╯
@@ -382,76 +641,129 @@ DESCRIPTION:
 └ 💾 کش حافظه‌ای
 ⚠️ **نکته:** یوزربات باید ادمین با دسترسی پذیرش درخواست باشد
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is an AUTOMATION plugin
+✓ Works in: Background after enabling
+✓ Usage: Enable once, it runs automatically
 
-================================================================================
-FILE: auto_bio.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _resolve_input_peer, auto_accept_cmd, auto_accept_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
 
-FARSI NAME: بیو خودکار
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .accept on, .accept on @channel, .accept on -100123, .accept off, .accept list
 
-CATEGORY: utility
+Q: How do I use .accept on?
+A: Enable in current chat
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .بیو روشن
-      → فعال‌سازی بیو خودکار
-    .بیو خاموش
-      → غیرفعال‌سازی و برگرداندن بیو قبلی
-    .بیو وضعیت
-      → نمایش وضعیت و پیش‌نمایش
-    .بیو قالب‌ها
-      → لیست قالب‌ها و وضعیت هر اسلات
-    .بیو قالب <شماره> <متن>
-      → تنظیم متن قالب (۱ تا ۱۰)
-    .بیو قالب حذف <شماره>
-      → پاک کردن متن قالب
-    .بیو قالب روشن <شماره>
-      → فعال کردن یک قالب
-    .بیو قالب خاموش <شماره>
-      → غیرفعال کردن یک قالب
-    .بیو حالت <ترتیبی|رندوم>
-      → حالت گردش قالب‌ها
-    .بیو فاصله <ثانیه>
-      → فاصله بروزرسانی (در این نسخه ثابت روی ۶۰ ثانیه است)
-    .بیو منطقه <Zone>
-      → تنظیم منطقه زمانی (مثال: Asia/Tehran)
-    .بیو فونت <نام>
-      → فونت اعداد/ساعت (مثل bold, circles, full_width)
-    .بیو فونت‌ها
-      → لیست فونت‌ها
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .bio on
-      → Enable Auto Bio
-    .bio off
-      → Disable Auto Bio
-    .bio status
-      → Show status
-    .bio templates
-      → List templates
-    .bio set <slot> <text>
-      → Set template text (1-10)
-    .bio clear <slot>
-      → Clear template text
-    .bio enable <slot>
-      → Enable a template
-    .bio disable <slot>
-      → Disable a template
-    .bio mode <sequential|random>
-      → Rotation mode
-    .bio interval <seconds>
-      → Update interval (locked to 60 seconds in this build)
-    .bio tz <Zone>
-      → Set timezone (e.g., Asia/Tehran)
-    .bio font <name>
-      → Digits font for time/date
-    .bio fonts
-      → List fonts
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: AUTO_BIO                                                                                                      ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        auto_bio.py
+Display Name:       بیو خودکار
+Category:           utility
+Total Commands:     26
+Command Patterns:   ['^[./](?:bio)\\s+(?:on)$', '^[./](?:bio)\\s+(?:off)$', '^[./](?:bio)\\s+(?:status)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .bio on
+    Description: Enable Auto Bio
+
+  ▸ .bio off
+    Description: Disable Auto Bio
+
+  ▸ .bio status
+    Description: Show status
+
+  ▸ .bio templates
+    Description: List templates
+
+  ▸ .bio set <slot> <text>
+    Description: Set template text (1-10)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .bio clear <slot>
+    Description: Clear template text
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .bio enable <slot>
+    Description: Enable a template
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .bio disable <slot>
+    Description: Disable a template
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .bio mode <sequential|random>
+    Description: Rotation mode
+    Syntax Note: REQUIRED parameters in < >, Alternative options with |
+
+  ▸ .bio interval <seconds>
+    Description: Update interval (locked to 60 seconds in this build)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .bio tz <Zone>
+    Description: Set timezone (e.g., Asia/Tehran)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .bio font <name>
+    Description: Digits font for time/date
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .bio fonts
+    Description: List fonts
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .بیو روشن
+    توضیحات: فعال‌سازی بیو خودکار
+  ▸ .بیو خاموش
+    توضیحات: غیرفعال‌سازی و برگرداندن بیو قبلی
+  ▸ .بیو وضعیت
+    توضیحات: نمایش وضعیت و پیش‌نمایش
+  ▸ .بیو قالب‌ها
+    توضیحات: لیست قالب‌ها و وضعیت هر اسلات
+  ▸ .بیو قالب <شماره> <متن>
+    توضیحات: تنظیم متن قالب (۱ تا ۱۰)
+  ▸ .بیو قالب حذف <شماره>
+    توضیحات: پاک کردن متن قالب
+  ▸ .بیو قالب روشن <شماره>
+    توضیحات: فعال کردن یک قالب
+  ▸ .بیو قالب خاموش <شماره>
+    توضیحات: غیرفعال کردن یک قالب
+  ▸ .بیو حالت <ترتیبی|رندوم>
+    توضیحات: حالت گردش قالب‌ها
+  ▸ .بیو فاصله <ثانیه>
+    توضیحات: فاصله بروزرسانی (در این نسخه ثابت روی ۶۰ ثانیه است)
+  ▸ .بیو منطقه <Zone>
+    توضیحات: تنظیم منطقه زمانی (مثال: Asia/Tehran)
+  ▸ .بیو فونت <نام>
+    توضیحات: فونت اعداد/ساعت (مثل bold, circles, full_width)
+  ▸ .بیو فونت‌ها
+    توضیحات: لیست فونت‌ها
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭──────────────────────────╮
 │   🧬 **بیو خودکار**      │
 ╰──────────────────────────╯
@@ -468,150 +780,266 @@ DESCRIPTION:
 🛑 **لغو/توقف:**
 با `.بیو خاموش` بیو به حالت قبل برمی‌گردد.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is an AUTOMATION plugin
+✓ Works in: Background after enabling
+✓ Usage: Enable once, it runs automatically
 
-================================================================================
-FILE: auto_comment.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _get_cache, bio_on, bio_off, bio_status, bio_mode
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: کامنت خودکار
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .bio on, .bio off, .bio status, .bio templates, .bio set <slot> <text>
 
-CATEGORY: utility
+Q: How do I use .bio on?
+A: Enable Auto Bio
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .اتوکامنت
-      → نمایش وضعیت
-    .اتوکامنت روشن
-      → فعال کردن
-    .اتوکامنت خاموش
-      → غیرفعال کردن
-    .اتوکامنت لیست
-      → نمایش لیست
-    .اتوکامنت تاخیر 5
-      → تنظیم تأخیر
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .autocomment
-      → Show status
-    .autocomment on
-      → Enable
-    .autocomment off
-      → Disable
-    .autocomment list
-      → Show list
-    .autocomment delay 5
-      → Set delay
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: AUTO_COMMENT                                                                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        auto_comment.py
+Display Name:       کامنت خودکار
+Category:           utility
+Total Commands:     9
+Command Patterns:   ['^[./](?:autocomment|acomment|اتوکامنت|کامنت\\s*خودکار)$', '^[./](?:autocomment|acomment|اتوکامنت|کامنت\\s*خودکار)\\s+(on|off|روشن|خاموش)$', '^[./](?:autocomment|acomment|اتوکامنت|کامنت\\s*خودکار)\\s+(?:delay|تاخیر|تأخیر)\\s+(\\d+)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .autocomment
+    Description: Show status
+
+  ▸ .autocomment on
+    Description: Enable
+
+  ▸ .autocomment off
+    Description: Disable
+
+  ▸ .autocomment list
+    Description: Show list
+
+  ▸ .autocomment delay 5
+    Description: Set delay
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .اتوکامنت
+    توضیحات: نمایش وضعیت
+  ▸ .اتوکامنت روشن
+    توضیحات: فعال کردن
+  ▸ .اتوکامنت خاموش
+    توضیحات: غیرفعال کردن
+  ▸ .اتوکامنت لیست
+    توضیحات: نمایش لیست
+  ▸ .اتوکامنت تاخیر 5
+    توضیحات: تنظیم تأخیر
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ارسال خودکار کامنت روی پست‌های کانال‌ها
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is an AUTOMATION plugin
+✓ Works in: Background after enabling
+✓ Usage: Enable once, it runs automatically
 
-================================================================================
-FILE: auto_read.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _get_discussion_target, cmd_status, cmd_toggle, cmd_delay, cmd_list
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: اتو‌خواندن
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .autocomment, .autocomment on, .autocomment off, .autocomment list, .autocomment delay 5
 
-CATEGORY: utility
+Q: How do I use .autocomment?
+A: Show status
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .اتو خواندن
-      → نمایش وضعیت
-    .اتو خواندن روشن/خاموش
-      → فعال/غیرفعال
-    .اتو خواندن خصوصی|گروه|کانال|بات روشن/خاموش
-      → تغییر فیلتر
-    .اتو خواندن پیشفرض همه|پیوی|گروه|خاموش
-      → پریست سریع
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .auto read
-      → Show status
-    .auto read on/off
-      → Enable/disable
-    .auto read pv/groups/channels/bots on/off
-      → Toggle filters
-    .auto read preset all/pv/groups/off
-      → Quick presets
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: AUTO_READ                                                                                                     ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        auto_read.py
+Display Name:       اتو‌خواندن
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:auto\\s+read|اتو\\s+خواندن)(?:\\s+(.*))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .auto read
+    Description: Show status
+
+  ▸ .auto read on/off
+    Description: Enable/disable
+
+  ▸ .auto read pv/groups/channels/bots on/off
+    Description: Toggle filters
+
+  ▸ .auto read preset all/pv/groups/off
+    Description: Quick presets
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .اتو خواندن
+    توضیحات: نمایش وضعیت
+  ▸ .اتو خواندن روشن/خاموش
+    توضیحات: فعال/غیرفعال
+  ▸ .اتو خواندن خصوصی|گروه|کانال|بات روشن/خاموش
+    توضیحات: تغییر فیلتر
+  ▸ .اتو خواندن پیشفرض همه|پیوی|گروه|خاموش
+    توضیحات: پریست سریع
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 📖 **اتو‌خواندن**
 ✅ پیام‌ها را (طبق فیلترها) فوراً خوانده‌شده می‌کند.
 🎛️ از پنل هم قابل مدیریت است.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is an AUTOMATION plugin
+✓ Works in: Background after enabling
+✓ Usage: Enable once, it runs automatically
 
-================================================================================
-FILE: broadcast.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
 
-FARSI NAME: پخش
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .auto read, .auto read on/off, .auto read pv/groups/channels/bots on/off, .auto read preset all/pv/groups/off
 
-CATEGORY: communication
+Q: How do I use .auto read?
+A: Show status
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .پخش <مقصدها>
-      → پخش پیام ریپلای شده به مقصدها (مثال: .پخش گروهها)
-    .پخش همه
-      → پخش به همه گروه‌ها، سوپرگروه‌ها، کانال‌ها و پیوی
-    .پخش گروهها
-      → پخش به همه گروه‌ها و سوپرگروه‌ها
-    .پخش کانالها
-      → پخش به همه کانال‌ها
-    .پخش پیوی
-      → پخش به همه پیوی‌ها
-    .فوروارد <مقصدها>
-      → فوروارد پیام ریپلای شده به مقصدها
-    .فوروارد همه
-      → فوروارد به همه گروه‌ها، سوپرگروه‌ها، کانال‌ها و پیوی
-    .فوروارد گروهها
-      → فوروارد به همه گروه‌ها و سوپرگروه‌ها
-    .فوروارد کانالها
-      → فوروارد به همه کانال‌ها
-    .فوروارد پیوی
-      → فوروارد به همه پیوی‌ها
-    .توقف پخش
-      → توقف پخش فعال
-    .لیست پخش
-      → نمایش وضعیت پخش فعال
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .broadcast <destinations>
-      → Broadcast replied message to destinations (e.g., .broadcast groups)
-    .broadcast all
-      → Broadcast to all groups, supergroups, channels, and PV
-    .broadcast groups
-      → Broadcast to all groups and supergroups
-    .broadcast channels
-      → Broadcast to all channels
-    .broadcast pv
-      → Broadcast to all PV chats
-    .forward <destinations>
-      → Forward replied message to destinations
-    .forward all
-      → Forward to all groups, supergroups, channels, and PV
-    .forward groups
-      → Forward to all groups and supergroups
-    .forward channels
-      → Forward to all channels
-    .forward pv
-      → Forward to all PV chats
-    .stopbroadcast
-      → Stop active broadcast
-    .broadcaststatus
-      → Show active broadcast status
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: BROADCAST                                                                                                     ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        broadcast.py
+Display Name:       پخش
+Category:           communication
+Total Commands:     0
+Command Patterns:   []
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .broadcast <destinations>
+    Description: Broadcast replied message to destinations (e.g., .broadcast groups)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .broadcast all
+    Description: Broadcast to all groups, supergroups, channels, and PV
+
+  ▸ .broadcast groups
+    Description: Broadcast to all groups and supergroups
+
+  ▸ .broadcast channels
+    Description: Broadcast to all channels
+
+  ▸ .broadcast pv
+    Description: Broadcast to all PV chats
+
+  ▸ .forward <destinations>
+    Description: Forward replied message to destinations
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .forward all
+    Description: Forward to all groups, supergroups, channels, and PV
+
+  ▸ .forward groups
+    Description: Forward to all groups and supergroups
+
+  ▸ .forward channels
+    Description: Forward to all channels
+
+  ▸ .forward pv
+    Description: Forward to all PV chats
+
+  ▸ .stopbroadcast
+    Description: Stop active broadcast
+
+  ▸ .broadcaststatus
+    Description: Show active broadcast status
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .پخش <مقصدها>
+    توضیحات: پخش پیام ریپلای شده به مقصدها (مثال: .پخش گروهها)
+  ▸ .پخش همه
+    توضیحات: پخش به همه گروه‌ها، سوپرگروه‌ها، کانال‌ها و پیوی
+  ▸ .پخش گروهها
+    توضیحات: پخش به همه گروه‌ها و سوپرگروه‌ها
+  ▸ .پخش کانالها
+    توضیحات: پخش به همه کانال‌ها
+  ▸ .پخش پیوی
+    توضیحات: پخش به همه پیوی‌ها
+  ▸ .فوروارد <مقصدها>
+    توضیحات: فوروارد پیام ریپلای شده به مقصدها
+  ▸ .فوروارد همه
+    توضیحات: فوروارد به همه گروه‌ها، سوپرگروه‌ها، کانال‌ها و پیوی
+  ▸ .فوروارد گروهها
+    توضیحات: فوروارد به همه گروه‌ها و سوپرگروه‌ها
+  ▸ .فوروارد کانالها
+    توضیحات: فوروارد به همه کانال‌ها
+  ▸ .فوروارد پیوی
+    توضیحات: فوروارد به همه پیوی‌ها
+  ▸ .توقف پخش
+    توضیحات: توقف پخش فعال
+  ▸ .لیست پخش
+    توضیحات: نمایش وضعیت پخش فعال
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 📣 **پخش و فوروارد حرفه‌ای پیام‌ها (با ریپلای)**
 ╭─────────────────────────╮
 │       📢 **پخش**       │
@@ -633,40 +1061,73 @@ DESCRIPTION:
 • **فوروارد**: پیام به صورت فوروارد ارسال می‌شود
 🎛️ **پنل:** داخل پنل اصلی روی «📣 پخش» بزن تا دستورهای آماده رو بگیری
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: custom_answers.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _handle_broadcast_or_forward, handle_broadcast, handle_forward, handle_stop_broadcast, handle_broadcast_status
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: پاسخ‌های آماده
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .broadcast <destinations>, .broadcast all, .broadcast groups, .broadcast channels, .broadcast pv
 
-CATEGORY: utility
+Q: How do I use .broadcast <destinations>?
+A: Broadcast replied message to destinations (e.g., .broadcast groups)
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .تنظیم پاسخ <کلمه> | <جواب>
-      → افزودن پاسخ جدید (متن | ریپلای به مدیا)
-    .حذف پاسخ <کلمه>
-      → حذف پاسخ
-    .لیست پاسخ
-      → نمایش لیست پاسخ‌ها
-    .پاکسازی پاسخ
-      → حذف همه پاسخ‌ها
 
-  English Commands:
-    .setanswer <trigger> | <response>
-      → Add answer (text | reply to media)
-    .delanswer <trigger>
-      → Delete answer
-    .answerlist
-      → List answers
-    .clearanswers
-      → Clear all
 
-DESCRIPTION:
-------------------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: CUSTOM_ANSWERS                                                                                                ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        custom_answers.py
+Display Name:       پاسخ‌های آماده
+Category:           utility
+Total Commands:     5
+Command Patterns:   ['^[./](?:answers|پاسخ|جواب|پاسخ\u200cها|جواب\u200cها)$', '^[./](?:answerlist|anslist|answlist|anslwelist|لیست\\s*پاسخ|پاسخ\\s*لیست|جواب\\s*لیست|لیست\\s*جواب|فهرست\\s*پاسخ)$', '^[./](?:setanswer|setans|پاسخ\\s*تنظیم|جواب\\s*تنظیم|تنظیم\\s*پاسخ|تنظیم\\s*جواب|ثبت\\s*پاسخ)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .setanswer <trigger> | <response>
+    Description: Add answer (text | reply to media)
+    Syntax Note: REQUIRED parameters in < >, Alternative options with |
+
+  ▸ .delanswer <trigger>
+    Description: Delete answer
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .answerlist
+    Description: List answers
+
+  ▸ .clearanswers
+    Description: Clear all
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .تنظیم پاسخ <کلمه> | <جواب>
+    توضیحات: افزودن پاسخ جدید (متن | ریپلای به مدیا)
+  ▸ .حذف پاسخ <کلمه>
+    توضیحات: حذف پاسخ
+  ▸ .لیست پاسخ
+    توضیحات: نمایش لیست پاسخ‌ها
+  ▸ .پاکسازی پاسخ
+    توضیحات: حذف همه پاسخ‌ها
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    💬 **پاسخ‌های آماده**    │
 ╰─────────────────────────╯
@@ -686,52 +1147,91 @@ DESCRIPTION:
 • می‌توانید از ایموجی و متن چند خطی استفاده کنید.
 • پاسخ‌ها دقیقاً به همان شکلی که تعریف شده‌اند ارسال می‌شوند.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: enemy.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: answers_help_cmd, answer_list_cmd, set_answer_cmd, delete_answer_cmd, clear_answers_cmd
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: دشمن
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .setanswer <trigger> | <response>, .delanswer <trigger>, .answerlist, .clearanswers
 
-CATEGORY: fun
+Q: How do I use .setanswer <trigger> | <response>?
+A: Add answer (text | reply to media)
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .دشمن افزودن <کاربر>
-      → افزودن به لیست دشمنان (ریپلای | آیدی | نام کاربری)
-    .دشمن حذف <کاربر>
-      → حذف از لیست دشمنان (ریپلای | آیدی | نام کاربری)
-    .دشمن لیست
-      → مشاهده لیست دشمنان
-    .دشمن پاک
-      → حذف همه دشمنان
-    .دشمن فحش تنظیم
-      → افزودن فحش جدید
-    .دشمن فحش ریست
-      → حذف همه فحش‌ها
-    .دشمن حالت <تصادفی/پیاپی>
-      → تغییر حالت فحش‌دهی
 
-  English Commands:
-    .enemy add <user>
-      → Add enemy (reply | userid | username)
-    .enemy del <user>
-      → Remove enemy (reply | userid | username)
-    .enemy list
-      → List enemies
-    .enemy clear
-      → Clear enemies
-    .enemy fosh set
-      → Add insult
-    .enemy fosh reset
-      → Clear insults
-    .enemy mode <random/seq>
-      → Set mode
 
-DESCRIPTION:
-------------------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: ENEMY                                                                                                         ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        enemy.py
+Display Name:       دشمن
+Category:           fun
+Total Commands:     1
+Command Patterns:   ['^[./](?:enemy|دشمن)(?:\\s+(.*))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .enemy add <user>
+    Description: Add enemy (reply | userid | username)
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .enemy del <user>
+    Description: Remove enemy (reply | userid | username)
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .enemy list
+    Description: List enemies
+
+  ▸ .enemy clear
+    Description: Clear enemies
+
+  ▸ .enemy fosh set
+    Description: Add insult
+
+  ▸ .enemy fosh reset
+    Description: Clear insults
+
+  ▸ .enemy mode <random/seq>
+    Description: Set mode
+    Syntax Note: REQUIRED parameters in < >
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .دشمن افزودن <کاربر>
+    توضیحات: افزودن به لیست دشمنان (ریپلای | آیدی | نام کاربری)
+  ▸ .دشمن حذف <کاربر>
+    توضیحات: حذف از لیست دشمنان (ریپلای | آیدی | نام کاربری)
+  ▸ .دشمن لیست
+    توضیحات: مشاهده لیست دشمنان
+  ▸ .دشمن پاک
+    توضیحات: حذف همه دشمنان
+  ▸ .دشمن فحش تنظیم
+    توضیحات: افزودن فحش جدید
+  ▸ .دشمن فحش ریست
+    توضیحات: حذف همه فحش‌ها
+  ▸ .دشمن حالت <تصادفی/پیاپی>
+    توضیحات: تغییر حالت فحش‌دهی
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │      😈 **مدیریت دشمن**      │
 ╰─────────────────────────╯
@@ -757,103 +1257,174 @@ DESCRIPTION:
 💡 **نکته:**
 می‌توانید با ریپلای کردن روی پیام کاربر نیز او را به لیست دشمنان اضافه کنید.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: fake_actions.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: enemy_cmd, enemy_autoreply
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
 
-FARSI NAME: اکشن فیک
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .enemy add <user>, .enemy del <user>, .enemy list, .enemy clear, .enemy fosh set
 
-CATEGORY: utility
+Q: How do I use .enemy add <user>?
+A: Add enemy (reply | userid | username)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .فیک اکشن
-      → نمایش وضعیت و راهنما
-    .فیک اکشن روشن/خاموش
-      → فعال‌سازی
-    .فیک اکشن حالت pv/groups/all
-      → تغییر محل اجرا
-    .فیک اکشن تصادفی روشن/خاموش
-      → حالت انتخاب
-    .فیک اکشن مدت 3
-      → مدت (ثانیه)
-    .فیک اکشن کولداون 5
-      → فاصله (ثانیه)
-    .فیک اکشن اکشن ها typing,game
-      → تنظیم لیست
-    .فیک اکشن هدف افزودن
-      → افزودن چت فعلی
-    .فیک اکشن هدف حذف
-      → حذف چت فعلی
-    .فیک اکشن هدف لیست
-      → لیست هدف‌ها
-    .فیک اکشن هدف پاکسازی
-      → حذف همه هدف‌ها
 
-  English Commands:
-    .fakeaction
-      → Show status
-    .fakeaction on/off
-      → Enable/Disable
-    .fakeaction scope pv/groups/all
-      → Set scope
-    .fakeaction random on/off
-      → Random/Sequential
-    .fakeaction duration 3
-      → Duration (s)
-    .fakeaction cooldown 5
-      → Cooldown (s)
-    .fakeaction actions ...
-      → Set actions
-    .fakeaction target add/del
-      → Manage targets
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: FAKE_ACTIONS                                                                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        fake_actions.py
+Display Name:       اکشن فیک
+Category:           utility
+Total Commands:     0
+Command Patterns:   []
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .fakeaction
+    Description: Show status
+
+  ▸ .fakeaction on/off
+    Description: Enable/Disable
+
+  ▸ .fakeaction scope pv/groups/all
+    Description: Set scope
+
+  ▸ .fakeaction random on/off
+    Description: Random/Sequential
+
+  ▸ .fakeaction duration 3
+    Description: Duration (s)
+
+  ▸ .fakeaction cooldown 5
+    Description: Cooldown (s)
+
+  ▸ .fakeaction actions ...
+    Description: Set actions
+
+  ▸ .fakeaction target add/del
+    Description: Manage targets
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .فیک اکشن
+    توضیحات: نمایش وضعیت و راهنما
+  ▸ .فیک اکشن روشن/خاموش
+    توضیحات: فعال‌سازی
+  ▸ .فیک اکشن حالت pv/groups/all
+    توضیحات: تغییر محل اجرا
+  ▸ .فیک اکشن تصادفی روشن/خاموش
+    توضیحات: حالت انتخاب
+  ▸ .فیک اکشن مدت 3
+    توضیحات: مدت (ثانیه)
+  ▸ .فیک اکشن کولداون 5
+    توضیحات: فاصله (ثانیه)
+  ▸ .فیک اکشن اکشن ها typing,game
+    توضیحات: تنظیم لیست
+  ▸ .فیک اکشن هدف افزودن
+    توضیحات: افزودن چت فعلی
+  ▸ .فیک اکشن هدف حذف
+    توضیحات: حذف چت فعلی
+  ▸ .فیک اکشن هدف لیست
+    توضیحات: لیست هدف‌ها
+  ▸ .فیک اکشن هدف پاکسازی
+    توضیحات: حذف همه هدف‌ها
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Simulates chat actions like typing, recording voice, etc.
 Supports target lists, cooldowns, and random/sequential modes.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: farsi_ai_assistant.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _run_action_sequence, _run_manual_action_loop, _update_and_show_status, fake_actions_help_cmd, fake_actions_toggle_cmd
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: دستیار هوشمند فارسی
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .fakeaction, .fakeaction on/off, .fakeaction scope pv/groups/all, .fakeaction random on/off, .fakeaction duration 3
 
-CATEGORY: utility
+Q: How do I use .fakeaction?
+A: Show status
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .دستیار <سوال>
-      → پرسش از دستیار هوشمند فارسی
-    .راهنمای_هوشمند <موضوع>
-      → راهنمای تخصصی درباره پلاگین‌ها
-    .دستیار_پیشرفته <سوال>
-      → پرسش پیشرفته با جستجوی وب
-    .دستیار_تنظیم
-      → تنظیمات دستیار هوشمند
-    .دستیار_مکالمه_پاک
-      → پاک کردن تاریخچه مکالمه
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .assistant <question>
-      → Ask Farsi AI assistant
-    .smart_help <topic>
-      → Get specialized help about plugins
-    .assistant_pro <question>
-      → Advanced question with web search
-    .assistant_settings
-      → AI assistant settings
-    .assistant_clear
-      → Clear conversation history
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: FARSI_AI_ASSISTANT                                                                                            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        farsi_ai_assistant.py
+Display Name:       دستیار هوشمند فارسی
+Category:           utility
+Total Commands:     5
+Command Patterns:   ['^[./](?:دستیار|assistant)\\s+(.+)', '^[./](?:راهنمای_هوشمند|smart_help)\\s+(.+)', '^[./](?:دستیار_پیشرفته|assistant_pro)\\s+(.+)']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .assistant <question>
+    Description: Ask Farsi AI assistant
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .smart_help <topic>
+    Description: Get specialized help about plugins
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .assistant_pro <question>
+    Description: Advanced question with web search
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .assistant_settings
+    Description: AI assistant settings
+
+  ▸ .assistant_clear
+    Description: Clear conversation history
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .دستیار <سوال>
+    توضیحات: پرسش از دستیار هوشمند فارسی
+  ▸ .راهنمای_هوشمند <موضوع>
+    توضیحات: راهنمای تخصصی درباره پلاگین‌ها
+  ▸ .دستیار_پیشرفته <سوال>
+    توضیحات: پرسش پیشرفته با جستجوی وب
+  ▸ .دستیار_تنظیم
+    توضیحات: تنظیمات دستیار هوشمند
+  ▸ .دستیار_مکالمه_پاک
+    توضیحات: پاک کردن تاریخچه مکالمه
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │  🤖 **دستیار هوشمند**   │
 ╰─────────────────────────╯
@@ -888,62 +1459,102 @@ DESCRIPTION:
 ├ `.دستیار_پیشرفته آخرین آپدیت تلگرام`
 └ `.دستیار تفاوت .مخفی و .غیرفعال چیه؟`
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is an AI ASSISTANT plugin
+✓ Works in: Any chat (DM, groups, channels)
+✓ Usage: Send command with your question or reply to messages/files
 
-================================================================================
-FILE: force_join.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: farsi_assistant_handler, smart_help_handler, advanced_assistant_handler, clear_conversation_handler, assistant_settings_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
 
-FARSI NAME: قفل کانال
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .assistant <question>, .smart_help <topic>, .assistant_pro <question>, .assistant_settings, .assistant_clear
 
-CATEGORY: امنیت
+Q: How do I use .assistant <question>?
+A: Ask Farsi AI assistant
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .قفل کانال
-      → نمایش وضعیت و لیست کانال‌ها
-    .قفل کانال روشن
-      → فعال کردن قفل کانال
-    .قفل کانال خاموش
-      → غیرفعال کردن قفل کانال
-    .قفل کانال افزودن @channel
-      → اضافه کردن کانال به لیست
-    .قفل کانال افزودن -100...
-      → اضافه کردن گروه/کانال با Chat ID
-    .قفل کانال افزودن -100... <لینک دعوت>
-      → اضافه کردن مورد خصوصی با لینک دعوت
-    .قفل کانال حذف @channel
-      → حذف کانال از لیست
-    .قفل کانال لیست
-      → نمایش لیست کانال‌ها
-    .قفل کانال پیام <متن>
-      → تنظیم متن سفارشی (حداکثر ۵۰۰)
-    .قفل کانال پاکسازی
-      → حذف همه کانال‌های ذخیره‌شده
 
-  English Commands:
-    .forcejoin
-      → Show status and channels
-    .forcejoin on/off
-      → Enable/disable force join
-    .forcejoin add @channel
-      → Add channel
-    .forcejoin add -100...
-      → Add by chat id
-    .forcejoin add -100... <invite link>
-      → Add private item with invite link
-    .forcejoin del @channel
-      → Remove channel
-    .forcejoin list
-      → List channels
-    .forcejoin message <text>
-      → Set custom message (max 500)
-    .forcejoin clear
-      → Clear all channels
 
-DESCRIPTION:
-------------------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: FORCE_JOIN                                                                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        force_join.py
+Display Name:       قفل کانال
+Category:           امنیت
+Total Commands:     1
+Command Patterns:   ['^[./](?:forcejoin|قفل کانال|قفل_کانال)(?:\\s+(.*))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .forcejoin
+    Description: Show status and channels
+
+  ▸ .forcejoin on/off
+    Description: Enable/disable force join
+
+  ▸ .forcejoin add @channel
+    Description: Add channel
+
+  ▸ .forcejoin add -100...
+    Description: Add by chat id
+
+  ▸ .forcejoin add -100... <invite link>
+    Description: Add private item with invite link
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .forcejoin del @channel
+    Description: Remove channel
+
+  ▸ .forcejoin list
+    Description: List channels
+
+  ▸ .forcejoin message <text>
+    Description: Set custom message (max 500)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .forcejoin clear
+    Description: Clear all channels
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .قفل کانال
+    توضیحات: نمایش وضعیت و لیست کانال‌ها
+  ▸ .قفل کانال روشن
+    توضیحات: فعال کردن قفل کانال
+  ▸ .قفل کانال خاموش
+    توضیحات: غیرفعال کردن قفل کانال
+  ▸ .قفل کانال افزودن @channel
+    توضیحات: اضافه کردن کانال به لیست
+  ▸ .قفل کانال افزودن -100...
+    توضیحات: اضافه کردن گروه/کانال با Chat ID
+  ▸ .قفل کانال افزودن -100... <لینک دعوت>
+    توضیحات: اضافه کردن مورد خصوصی با لینک دعوت
+  ▸ .قفل کانال حذف @channel
+    توضیحات: حذف کانال از لیست
+  ▸ .قفل کانال لیست
+    توضیحات: نمایش لیست کانال‌ها
+  ▸ .قفل کانال پیام <متن>
+    توضیحات: تنظیم متن سفارشی (حداکثر ۵۰۰)
+  ▸ .قفل کانال پاکسازی
+    توضیحات: حذف همه کانال‌های ذخیره‌شده
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    🔒 **قفل کانال**     │
 ╰─────────────────────────╯
@@ -958,58 +1569,95 @@ DESCRIPTION:
 ├ متن سفارشی (حداکثر ۵۰۰ کاراکتر)
 └ کش سریع عضویت برای سرعت بالا
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: ghost_tracker.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: force_join_cmd, force_join_incoming
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
 
-FARSI NAME: رصدگر پیام‌های حذف‌شده
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .forcejoin, .forcejoin on/off, .forcejoin add @channel, .forcejoin add -100..., .forcejoin add -100... <invite link>
 
-CATEGORY: امنیت
+Q: How do I use .forcejoin?
+A: Show status and channels
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .رصد پنل
-      → باز کردن پنل مدیریت (گزینه «رصدگر پیام‌های حذف‌شده» در منوی اصلی)
-    .نظارت پنل
-      → همان دستور بالا
-    .رصد
-      → شروع رصد کاربر (ریپلای | آیدی | نام کاربری) — در پیوی بدون آرگومان همان چت رصد می‌شود
-    .نظارت
-      → همان دستور بالا
-    .لغو رصد
-      → توقف رصد کاربر (ریپلای | آیدی | نام کاربری)
-    .لغو نظارت
-      → همان دستور بالا
-    .لیست رصد
-      → نمایش لیست کاربران تحت رصد
-    .لیست نظارت
-      → همان دستور بالا
-    .تست رصد
-      → تست عملکرد رصدگر پیام‌های حذف‌شده
-    .تست نظارت
-      → همان دستور بالا
-    .پاکسازی کش
-      → خالی کردن حافظه موقت پیام‌ها
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .monitor
-      → باز کردن پنل مدیریت
-    .track
-      → شروع رصد کاربر (ریپلای | آیدی | نام کاربری) — در پیوی بدون آرگومان همان چت رصد می‌شود
-    .untrack
-      → لغو رصد کاربر (ریپلای | آیدی | نام کاربری)
-    .tracklist
-      → نمایش لیست کاربران تحت رصد
-    .monitor test
-      → تست عملکرد رصدگر پیام‌های حذف‌شده
-    .monitor clear
-      → پاکسازی حافظه موقت پیام‌ها
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: GHOST_TRACKER                                                                                                 ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        ghost_tracker.py
+Display Name:       رصدگر پیام‌های حذف‌شده
+Category:           امنیت
+Total Commands:     6
+Command Patterns:   ['^[./](?:monitor|نظارت\\s+پنل|ghost|رصد\\s+پنل)$', '^[./](?:monitor\\s+clear|نظارت\\s+پاک|ghost\\s+clear|پاکسازی\\s+کش)$', '^[./](?:track|نظارت|رصد)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .monitor
+    Description: باز کردن پنل مدیریت
+
+  ▸ .track
+    Description: شروع رصد کاربر (ریپلای | آیدی | نام کاربری) — در پیوی بدون آرگومان همان چت رصد می‌شود
+
+  ▸ .untrack
+    Description: لغو رصد کاربر (ریپلای | آیدی | نام کاربری)
+
+  ▸ .tracklist
+    Description: نمایش لیست کاربران تحت رصد
+
+  ▸ .monitor test
+    Description: تست عملکرد رصدگر پیام‌های حذف‌شده
+
+  ▸ .monitor clear
+    Description: پاکسازی حافظه موقت پیام‌ها
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .رصد پنل
+    توضیحات: باز کردن پنل مدیریت (گزینه «رصدگر پیام‌های حذف‌شده» در منوی اصلی)
+  ▸ .نظارت پنل
+    توضیحات: همان دستور بالا
+  ▸ .رصد
+    توضیحات: شروع رصد کاربر (ریپلای | آیدی | نام کاربری) — در پیوی بدون آرگومان همان چت رصد می‌شود
+  ▸ .نظارت
+    توضیحات: همان دستور بالا
+  ▸ .لغو رصد
+    توضیحات: توقف رصد کاربر (ریپلای | آیدی | نام کاربری)
+  ▸ .لغو نظارت
+    توضیحات: همان دستور بالا
+  ▸ .لیست رصد
+    توضیحات: نمایش لیست کاربران تحت رصد
+  ▸ .لیست نظارت
+    توضیحات: همان دستور بالا
+  ▸ .تست رصد
+    توضیحات: تست عملکرد رصدگر پیام‌های حذف‌شده
+  ▸ .تست نظارت
+    توضیحات: همان دستور بالا
+  ▸ .پاکسازی کش
+    توضیحات: خالی کردن حافظه موقت پیام‌ها
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │ **رصدگر پیام‌های حذف‌شده** │
 ╰─────────────────────────╯
@@ -1052,28 +1700,56 @@ DESCRIPTION:
 • هیچ اطلاعاتی به سرور خارجی ارسال نمی‌شود
 💡 **نکته:** دستورات قدیمی (`.ghost`, `.رصد`) همچنان کار می‌کنند.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: help.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _get_target, panel_handler, clear_cache_handler, track_user_handler, untrack_user_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: راهنما
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .monitor, .track, .untrack, .tracklist, .monitor test
 
-CATEGORY: utility
+Q: How do I use .monitor?
+A: باز کردن پنل مدیریت
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .راهنما
-      → نمایش همه پلاگین‌ها
 
-  English Commands:
-    .help
-      → Show all plugins
 
-DESCRIPTION:
-------------------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: HELP                                                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        help.py
+Display Name:       راهنما
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:help|راهنما)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .help
+    Description: Show all plugins
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .راهنما
+    توضیحات: نمایش همه پلاگین‌ها
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │      📚 **راهنما**      │
 ╰─────────────────────────╯
@@ -1093,36 +1769,67 @@ DESCRIPTION:
 ├ `.help` - نمایش همه پلاگین‌ها
 └ `.راهنما` - راهنمای کامل
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: instagram.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: help_handler
+Performance: Cached operations
 
-FARSI NAME: اینستاگرام
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .help
 
-CATEGORY: utility
+Q: How do I use .help?
+A: Show all plugins
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .اینستا <لینک>
-      → دانلود از اینستاگرام (لینک | ریپلای به پیام حاوی لینک)
-    .اینستاگرام <لینک>
-      → دستور کامل فارسی (لینک | ریپلای به پیام حاوی لینک)
 
-  English Commands:
-    .dl <link>
-      → Download from Instagram (link | reply to message with link)
-    .insta <link>
-      → Alternative command (link | reply to message with link)
-    .instagram <link>
-      → Full command (link | reply to message with link)
-    .ig <link>
-      → Short command (link | reply to message with link)
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: INSTAGRAM                                                                                                     ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        instagram.py
+Display Name:       اینستاگرام
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:dl|insta|اینستا|اینستاگرام|instagram|ig)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .dl <link>
+    Description: Download from Instagram (link | reply to message with link)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .insta <link>
+    Description: Alternative command (link | reply to message with link)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .instagram <link>
+    Description: Full command (link | reply to message with link)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .ig <link>
+    Description: Short command (link | reply to message with link)
+    Syntax Note: REQUIRED parameters in < >
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .اینستا <لینک>
+    توضیحات: دانلود از اینستاگرام (لینک | ریپلای به پیام حاوی لینک)
+  ▸ .اینستاگرام <لینک>
+    توضیحات: دستور کامل فارسی (لینک | ریپلای به پیام حاوی لینک)
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │  📸 **دانلود اینستاگرام** │
 ╰─────────────────────────╯
@@ -1145,40 +1852,67 @@ DESCRIPTION:
 ├ `.اینستا https://instagram.com/p/...`
 └ `.dl https://www.instagram.com/reel/...`
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MEDIA DOWNLOAD plugin
+✓ Works in: Any chat
+✓ Usage: Send command with URL or reply to message containing URL
 
-================================================================================
-FILE: masstag.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: instagram_download
 
-FARSI NAME: تگ دسته‌جمعی
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .dl <link>, .insta <link>, .instagram <link>, .ig <link>
 
-CATEGORY: utility
+Q: How do I use .dl <link>?
+A: Download from Instagram (link | reply to message with link)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .تگ 10
-      → تگ ۱۰ نفر (هر پیام ۵ نفر)
-    .تگ ادمین‌ها
-      → فقط تگ ادمین‌ها
-    .تگ همه
-      → تگ همه اعضا (حداکثر ۲۰۰)
-    .تگ استاپ
-      → توقف تگ
 
-  English Commands:
-    .tag 10
-      → Tag 10 users (5 per message)
-    .tag admins
-      → Tag admins only
-    .tag all
-      → Tag all members (max 200)
-    .tag stop
-      → Stop tagging
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: MASSTAG                                                                                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        masstag.py
+Display Name:       تگ دسته‌جمعی
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:تگ|tag)\\s*(.*)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .tag 10
+    Description: Tag 10 users (5 per message)
+
+  ▸ .tag admins
+    Description: Tag admins only
+
+  ▸ .tag all
+    Description: Tag all members (max 200)
+
+  ▸ .tag stop
+    Description: Stop tagging
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .تگ 10
+    توضیحات: تگ ۱۰ نفر (هر پیام ۵ نفر)
+  ▸ .تگ ادمین‌ها
+    توضیحات: فقط تگ ادمین‌ها
+  ▸ .تگ همه
+    توضیحات: تگ همه اعضا (حداکثر ۲۰۰)
+  ▸ .تگ استاپ
+    توضیحات: توقف تگ
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │   🏷️ **تگ دسته‌جمعی**   │
 ╰─────────────────────────╯
@@ -1194,80 +1928,126 @@ DESCRIPTION:
 ├ `.تگ 7`
 └ `.تگ استاپ`
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MESSAGING plugin
+✓ Works in: Groups
+✓ Usage: Use command to perform bulk operations
 
-================================================================================
-FILE: monshi.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: tag_command
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: منشی
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .tag 10, .tag admins, .tag all, .tag stop
 
-CATEGORY: communication
+Q: How do I use .tag 10?
+A: Tag 10 users (5 per message)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .منشی
-      → نمایش وضعیت و راهنما
-    .منشی روشن
-      → فعال کردن پاسخ خودکار در پیام خصوصی
-    .منشی خاموش
-      → غیرفعال کردن پاسخ خودکار
-    .منشی تنظیم
-      → تنظیم قالب از پیام ریپلای شده (متن یا مدیا)
-    .منشی متن <متن>
-      → تنظیم قالب متنی
-    .منشی کولداون <ثانیه>
-      → تنظیم فاصله بین پاسخ ها (برای هر کاربر)
-    .منشی آفلاین <ثانیه>
-      → پاسخ فقط بعد از این مدت عدم فعالیت
-    .منشی اسپم <عدد>
-      → تنظیم حد اسپم
-    .منشی سکوت <ثانیه>
-      → تنظیم مدت سکوت برای اسپمر
-    .منشی پاک
-      → پاک کردن قالب
-    .منشی تگ تنظیم <کلید> <مقدار>
-      → تنظیم تگ سفارشی
-    .منشی تگ حذف <کلید>
-      → حذف تگ سفارشی
-    .منشی تگ ها
-      → نمایش لیست تگ ها
-    .منشی تست
-      → ارسال تست در چت فعلی
 
-  English Commands:
-    .monshi
-      → Show status and help
-    .monshi on
-      → Enable auto-reply in private messages
-    .monshi off
-      → Disable auto-reply
-    .monshi set
-      → Set template from replied message (text or media)
-    .monshi text <text>
-      → Set text-only template
-    .monshi cooldown <sec>
-      → Set auto-reply cooldown per user
-    .monshi offline <sec>
-      → Reply only after inactivity seconds
-    .monshi spam <n>
-      → Set spam threshold
-    .monshi silence <sec>
-      → Set spam silence seconds
-    .monshi clear
-      → Clear template
-    .monshi tag set <key> <value>
-      → Set custom tag
-    .monshi tag del <key>
-      → Delete custom tag
-    .monshi tags
-      → List custom tags
-    .monshi test
-      → Send a test in current PM
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: MONSHI                                                                                                        ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        monshi.py
+Display Name:       منشی
+Category:           communication
+Total Commands:     1
+Command Patterns:   ['^[./](?:monshi|منشی)(?:\\s+([\\s\\S]+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .monshi
+    Description: Show status and help
+
+  ▸ .monshi on
+    Description: Enable auto-reply in private messages
+
+  ▸ .monshi off
+    Description: Disable auto-reply
+
+  ▸ .monshi set
+    Description: Set template from replied message (text or media)
+
+  ▸ .monshi text <text>
+    Description: Set text-only template
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .monshi cooldown <sec>
+    Description: Set auto-reply cooldown per user
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .monshi offline <sec>
+    Description: Reply only after inactivity seconds
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .monshi spam <n>
+    Description: Set spam threshold
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .monshi silence <sec>
+    Description: Set spam silence seconds
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .monshi clear
+    Description: Clear template
+
+  ▸ .monshi tag set <key> <value>
+    Description: Set custom tag
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .monshi tag del <key>
+    Description: Delete custom tag
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .monshi tags
+    Description: List custom tags
+
+  ▸ .monshi test
+    Description: Send a test in current PM
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .منشی
+    توضیحات: نمایش وضعیت و راهنما
+  ▸ .منشی روشن
+    توضیحات: فعال کردن پاسخ خودکار در پیام خصوصی
+  ▸ .منشی خاموش
+    توضیحات: غیرفعال کردن پاسخ خودکار
+  ▸ .منشی تنظیم
+    توضیحات: تنظیم قالب از پیام ریپلای شده (متن یا مدیا)
+  ▸ .منشی متن <متن>
+    توضیحات: تنظیم قالب متنی
+  ▸ .منشی کولداون <ثانیه>
+    توضیحات: تنظیم فاصله بین پاسخ ها (برای هر کاربر)
+  ▸ .منشی آفلاین <ثانیه>
+    توضیحات: پاسخ فقط بعد از این مدت عدم فعالیت
+  ▸ .منشی اسپم <عدد>
+    توضیحات: تنظیم حد اسپم
+  ▸ .منشی سکوت <ثانیه>
+    توضیحات: تنظیم مدت سکوت برای اسپمر
+  ▸ .منشی پاک
+    توضیحات: پاک کردن قالب
+  ▸ .منشی تگ تنظیم <کلید> <مقدار>
+    توضیحات: تنظیم تگ سفارشی
+  ▸ .منشی تگ حذف <کلید>
+    توضیحات: حذف تگ سفارشی
+  ▸ .منشی تگ ها
+    توضیحات: نمایش لیست تگ ها
+  ▸ .منشی تست
+    توضیحات: ارسال تست در چت فعلی
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │      📩 **منشی**       │
 ╰─────────────────────────╯
@@ -1331,44 +2111,81 @@ DESCRIPTION:
 ├ توقف خودکار هنگام فعالیت شما
 └ قابلیت تنظیم تمام پارامترها
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: mute.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _is_owner_offline, _get_sender_safe, monshi_cmd, monshi_owner_activity, monshi_incoming
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: سکوت
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .monshi, .monshi on, .monshi off, .monshi set, .monshi text <text>
 
-CATEGORY: moderation
+Q: How do I use .monshi?
+A: Show status and help
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .میوت
-      → ساکت کردن کاربر (ریپلای | آیدی | نام کاربری)
-    .میوت <آیدی>
-      → ساکت کردن با شناسه کاربری
-    .آزاد
-      → رفع سکوت (ریپلای | آیدی | نام کاربری)
-    .لیست میوت
-      → لیست ساکت‌شده‌ها
-    .پاک میوت
-      → پاک کردن لیست
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .mute
-      → Mute user (reply | userid | username)
-    .mute <id>
-      → Mute by user ID
-    .unmute
-      → Unmute user (reply | userid | username)
-    .mutelist
-      → Show muted list
-    .clearmutelist
-      → Clear mute list
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: MUTE                                                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        mute.py
+Display Name:       سکوت
+Category:           moderation
+Total Commands:     4
+Command Patterns:   ['^[./](?:mute|سکوت|میوت)(?:\\s|$)([\\s\\S]*)', '^[./](?:unmute|آزاد|آزادسازی)(?:\\s|$)([\\s\\S]*)', '^[./](?:mutelist|لیست میوت|لیست سکوت)(?:\\s|$)([\\s\\S]*)']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .mute
+    Description: Mute user (reply | userid | username)
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .mute <id>
+    Description: Mute by user ID
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .unmute
+    Description: Unmute user (reply | userid | username)
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .mutelist
+    Description: Show muted list
+
+  ▸ .clearmutelist
+    Description: Clear mute list
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .میوت
+    توضیحات: ساکت کردن کاربر (ریپلای | آیدی | نام کاربری)
+  ▸ .میوت <آیدی>
+    توضیحات: ساکت کردن با شناسه کاربری
+  ▸ .آزاد
+    توضیحات: رفع سکوت (ریپلای | آیدی | نام کاربری)
+  ▸ .لیست میوت
+    توضیحات: لیست ساکت‌شده‌ها
+  ▸ .پاک میوت
+    توضیحات: پاک کردن لیست
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │      🔇 **سکوت**       │
 ╰─────────────────────────╯
@@ -1393,52 +2210,87 @@ DESCRIPTION:
 💡 **استفاده:**
 روی پیام کاربر ریپلای کنید
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MODERATION plugin
+✓ Works in: Groups and channels
+✓ Requirements: Admin permissions
+✓ Usage: Target users by replying to their messages, using @username, or user ID
 
-================================================================================
-FILE: ocr.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _get_target, _get_userbot_cache, mute_cmd, unmute_cmd, mutelist_cmd
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
+Performance: Cached operations
 
-FARSI NAME: OCR
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .mute, .mute <id>, .unmute, .mutelist, .clearmutelist
 
-CATEGORY: utility
+Q: How do I use .mute?
+A: Mute user (reply | userid | username)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .متن عکس
-      → استخراج متن از عکس (ریپلای) | تشخیص خودکار زبان
-    .متن عکس فارسی
-      → OCR فارسی (نیازمند نصب زبان Tesseract)
-    .متن عکس انگلیسی
-      → OCR انگلیسی
-    .متن عکس عربی
-      → OCR عربی
-    .متن عکس کد
-      → استخراج کد/OTP از عکس
-    .متن عکس ایمیل
-      → استخراج ایمیل‌ها از عکس
-    .متن عکس لینک
-      → استخراج لینک‌ها از عکس
 
-  English Commands:
-    .ocr
-      → Extract text from an image (reply) | auto language
-    .ocr fa
-      → Persian OCR (requires Tesseract language data)
-    .ocr en
-      → English OCR
-    .ocr ar
-      → Arabic OCR
-    .ocr code
-      → Extract OTP/code from an image
-    .ocr email
-      → Extract emails from an image
-    .ocr link
-      → Extract links from an image
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: OCR                                                                                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        ocr.py
+Display Name:       OCR
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:ocr|متن\\s+عکس)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .ocr
+    Description: Extract text from an image (reply) | auto language
+
+  ▸ .ocr fa
+    Description: Persian OCR (requires Tesseract language data)
+
+  ▸ .ocr en
+    Description: English OCR
+
+  ▸ .ocr ar
+    Description: Arabic OCR
+
+  ▸ .ocr code
+    Description: Extract OTP/code from an image
+
+  ▸ .ocr email
+    Description: Extract emails from an image
+
+  ▸ .ocr link
+    Description: Extract links from an image
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .متن عکس
+    توضیحات: استخراج متن از عکس (ریپلای) | تشخیص خودکار زبان
+  ▸ .متن عکس فارسی
+    توضیحات: OCR فارسی (نیازمند نصب زبان Tesseract)
+  ▸ .متن عکس انگلیسی
+    توضیحات: OCR انگلیسی
+  ▸ .متن عکس عربی
+    توضیحات: OCR عربی
+  ▸ .متن عکس کد
+    توضیحات: استخراج کد/OTP از عکس
+  ▸ .متن عکس ایمیل
+    توضیحات: استخراج ایمیل‌ها از عکس
+  ▸ .متن عکس لینک
+    توضیحات: استخراج لینک‌ها از عکس
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │      🧾 **OCR**      │
 ╰─────────────────────────╯
@@ -1460,64 +2312,122 @@ DESCRIPTION:
 • نصب `Tesseract OCR`
 • نصب پکیج‌های پایتون: `pytesseract` و `Pillow`
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: online.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: ocr_handler
 
-FARSI NAME: آنلاین
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .ocr, .ocr fa, .ocr en, .ocr ar, .ocr code
 
-CATEGORY: utility
+Q: How do I use .ocr?
+A: Extract text from an image (reply) | auto language
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .آنلاین
-      → نمایش وضعیت آنلاین دائم
-    .آنلاین روشن
-      → فعال کردن آنلاین دائم
-    .آنلاین خاموش
-      → غیرفعال کردن آنلاین دائم
 
-  English Commands:
-    .online
-      → Show always-online status
-    .online on
-      → Enable always-online
-    .online off
-      → Disable always-online
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: ONLINE                                                                                                        ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        online.py
+Display Name:       آنلاین
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:online|آنلاین)(?:\\s+(\\S+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .online
+    Description: Show always-online status
+
+  ▸ .online on
+    Description: Enable always-online
+
+  ▸ .online off
+    Description: Disable always-online
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .آنلاین
+    توضیحات: نمایش وضعیت آنلاین دائم
+  ▸ .آنلاین روشن
+    توضیحات: فعال کردن آنلاین دائم
+  ▸ .آنلاین خاموش
+    توضیحات: غیرفعال کردن آنلاین دائم
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 اکانت را در حالت آنلاین نگه می‌دارد و بعد از ری‌استارت هم اگر روشن باشد، خودکار ادامه می‌دهد.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: panel.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: online_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
+Performance: Cached operations
 
-FARSI NAME: پنل کنترل
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .online, .online on, .online off
 
-CATEGORY: utility
+Q: How do I use .online?
+A: Show always-online status
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .پنل
-      → باز کردن پنل مدیریت
-    .کنترل
-      → دستور جایگزین
-    .مدیریت
-      → دستور فارسی دیگر
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .panel
-      → Open management panel
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: PANEL                                                                                                         ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        panel.py
+Display Name:       پنل کنترل
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:panel|پنل|پانل|کنترل|مدیریت)(?:\\s|$)']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .panel
+    Description: Open management panel
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .پنل
+    توضیحات: باز کردن پنل مدیریت
+  ▸ .کنترل
+    توضیحات: دستور جایگزین
+  ▸ .مدیریت
+    توضیحات: دستور فارسی دیگر
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │     🎛️ **پنل کنترل**    │
 ╰─────────────────────────╯
@@ -1536,48 +2446,82 @@ DESCRIPTION:
 ├ 🔒 قفل پیام خصوصی
 └ ⚙️ سایر تنظیمات
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: perfect_score.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: panel_handler
 
-FARSI NAME: امتیاز کامل
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .panel
 
-CATEGORY: utility
+Q: How do I use .panel?
+A: Open management panel
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .dice [1-5]
-      → تاس تا امتیاز کامل (حداکثر ۵ عدد)
-    .darts [1-5]
-      → دارت تا امتیاز کامل (حداکثر ۵ عدد)
-    .basket [1-5]
-      → بسکتبال تا امتیاز کامل (حداکثر ۵ عدد)
-    .football [1-5]
-      → فوتبال تا امتیاز کامل (حداکثر ۵ عدد)
-    .slot [1-5]
-      → اسلات تا امتیاز کامل (حداکثر ۵ عدد)
-    .bowling [1-5]
-      → بولینگ تا امتیاز کامل (حداکثر ۵ عدد)
 
-  English Commands:
-    .dice [1-5]
-      → Dice perfect score spam (max 5)
-    .darts [1-5]
-      → Darts perfect score spam (max 5)
-    .basket [1-5]
-      → Basketball perfect score spam (max 5)
-    .football [1-5]
-      → Football perfect score spam (max 5)
-    .slot [1-5]
-      → Slot perfect score spam (max 5)
-    .bowling [1-5]
-      → Bowling perfect score spam (max 5)
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: PERFECT_SCORE                                                                                                 ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        perfect_score.py
+Display Name:       امتیاز کامل
+Category:           utility
+Total Commands:     6
+Command Patterns:   ['^[./]dice(?:\\s+(\\d+))?$', '^[./]darts(?:\\s+(\\d+))?$', '^[./]basket(?:\\s+(\\d+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .dice [1-5]
+    Description: Dice perfect score spam (max 5)
+    Syntax Note: OPTIONAL parameters in [ ]
+
+  ▸ .darts [1-5]
+    Description: Darts perfect score spam (max 5)
+    Syntax Note: OPTIONAL parameters in [ ]
+
+  ▸ .basket [1-5]
+    Description: Basketball perfect score spam (max 5)
+    Syntax Note: OPTIONAL parameters in [ ]
+
+  ▸ .football [1-5]
+    Description: Football perfect score spam (max 5)
+    Syntax Note: OPTIONAL parameters in [ ]
+
+  ▸ .slot [1-5]
+    Description: Slot perfect score spam (max 5)
+    Syntax Note: OPTIONAL parameters in [ ]
+
+  ▸ .bowling [1-5]
+    Description: Bowling perfect score spam (max 5)
+    Syntax Note: OPTIONAL parameters in [ ]
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .dice [1-5]
+    توضیحات: تاس تا امتیاز کامل (حداکثر ۵ عدد)
+  ▸ .darts [1-5]
+    توضیحات: دارت تا امتیاز کامل (حداکثر ۵ عدد)
+  ▸ .basket [1-5]
+    توضیحات: بسکتبال تا امتیاز کامل (حداکثر ۵ عدد)
+  ▸ .football [1-5]
+    توضیحات: فوتبال تا امتیاز کامل (حداکثر ۵ عدد)
+  ▸ .slot [1-5]
+    توضیحات: اسلات تا امتیاز کامل (حداکثر ۵ عدد)
+  ▸ .bowling [1-5]
+    توضیحات: بولینگ تا امتیاز کامل (حداکثر ۵ عدد)
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │   🏆 **امتیاز کامل**     │
 ╰─────────────────────────╯
@@ -1598,28 +2542,53 @@ DESCRIPTION:
 • سقف تلاش برای هر اجرا `100` بار
 • کنترل FloodWait به‌صورت خودکار
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: ping.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: dice_handler, darts_handler, basket_handler, football_handler, slot_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: پینگ
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .dice [1-5], .darts [1-5], .basket [1-5], .football [1-5], .slot [1-5]
 
-CATEGORY: utility
+Q: How do I use .dice [1-5]?
+A: Dice perfect score spam (max 5)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .پینگ
-      → تست اتصال و سرعت پاسخ‌گویی
 
-  English Commands:
-    .ping
-      → Test connection and response speed
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: PING                                                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        ping.py
+Display Name:       پینگ
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:ping|پینگ)']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .ping
+    Description: Test connection and response speed
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .پینگ
+    توضیحات: تست اتصال و سرعت پاسخ‌گویی
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │       🏓 **پینگ**       │
 ╰─────────────────────────╯
@@ -1632,48 +2601,80 @@ DESCRIPTION:
 📊 **نتیجه:**
 تأخیر پاسخ به میلی‌ثانیه
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: pm_lock.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: ping_handler
+Framework: Telethon (Telegram MTProto)
 
-FARSI NAME: قفل پیام
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .ping
 
-CATEGORY: امنیت
+Q: How do I use .ping?
+A: Test connection and response speed
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .قفل پیام روشن
-      → فعال کردن قفل پیام
-    .قفل پیام خاموش
-      → غیرفعال کردن قفل پیام
-    .قفل پیام تنظیم
-      → تنظیم پیام هشدار (ریپلای به متن یا مدیا)
-    .قفل پیام حد <n>
-      → تنظیم حد هشدار (۱ تا ۲۰)
-    .تایید
-      → تأیید کاربر (ریپلای | آیدی | نام کاربری)
-    .رد
-      → رد و مسدود کردن کاربر (ریپلای | آیدی | نام کاربری)
 
-  English Commands:
-    .pmlock on
-      → Enable PM lock
-    .pmlock off
-      → Disable PM lock
-    .pmlock set
-      → Set warning message (reply to text or media)
-    .pmlock limit <n>
-      → Set warning limit (1-20)
-    .approve
-      → Approve user (reply | userid | username)
-    .decline
-      → Decline and block user (reply | userid | username)
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: PM_LOCK                                                                                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        pm_lock.py
+Display Name:       قفل پیام
+Category:           امنیت
+Total Commands:     4
+Command Patterns:   ['^[./](?:pmlock|lockpm|قفل پیام|قفل_پیام)(?:\\s+(.*))?$', '^[./](?:approve|تایید|قبول)(?:\\s+(\\d+))?$', '^[./](?:decline|deny|رد|لغو)(?:\\s+(\\d+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .pmlock on
+    Description: Enable PM lock
+
+  ▸ .pmlock off
+    Description: Disable PM lock
+
+  ▸ .pmlock set
+    Description: Set warning message (reply to text or media)
+
+  ▸ .pmlock limit <n>
+    Description: Set warning limit (1-20)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .approve
+    Description: Approve user (reply | userid | username)
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .decline
+    Description: Decline and block user (reply | userid | username)
+    Accepts: @username, user_id, or reply to message
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .قفل پیام روشن
+    توضیحات: فعال کردن قفل پیام
+  ▸ .قفل پیام خاموش
+    توضیحات: غیرفعال کردن قفل پیام
+  ▸ .قفل پیام تنظیم
+    توضیحات: تنظیم پیام هشدار (ریپلای به متن یا مدیا)
+  ▸ .قفل پیام حد <n>
+    توضیحات: تنظیم حد هشدار (۱ تا ۲۰)
+  ▸ .تایید
+    توضیحات: تأیید کاربر (ریپلای | آیدی | نام کاربری)
+  ▸ .رد
+    توضیحات: رد و مسدود کردن کاربر (ریپلای | آیدی | نام کاربری)
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │   🔒 **قفل پیام خصوصی**  │
 ╰─────────────────────────╯
@@ -1703,68 +2704,127 @@ DESCRIPTION:
 ├ ⚠️ هشدار قابل تنظیم
 └ ✅ تأیید/رد آسان
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: save_media.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: pmlock_cmd, approve_cmd, decline_cmd, manager_control_cmd, pm_lock_incoming
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: ذخیره مدیا
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .pmlock on, .pmlock off, .pmlock set, .pmlock limit <n>, .approve
 
-CATEGORY: utility
+Q: How do I use .pmlock on?
+A: Enable PM lock
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .save
-      → ریپلای | لینک t.me
-    .dl
-      → میانبر ریپلای | لینک t.me
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .save
-      → Reply | t.me link
-    .dl
-      → Alias
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: SAVE_MEDIA                                                                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        save_media.py
+Display Name:       ذخیره مدیا
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:save|dl)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .save
+    Description: Reply | t.me link
+
+  ▸ .dl
+    Description: Alias
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .save
+    توضیحات: ریپلای | لینک t.me
+  ▸ .dl
+    توضیحات: میانبر ریپلای | لینک t.me
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 💾 ذخیره‌ی مدیاهای مشکل‌دار/محدود داخل Saved Messages
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: save_ttl_media.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: save_media_handler
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: سیو عکس تایمردار
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .save, .dl
 
-CATEGORY: utility
+Q: How do I use .save?
+A: Reply | t.me link
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .سیو عکس
-      → ذخیره عکس/ویدئو تایمردار (ریپلای)
-    .سیو عکس روشن
-      → فعال‌سازی حالت همیشه روشن
-    .سیو عکس خاموش
-      → غیرفعال‌سازی حالت همیشه روشن
-    .سیو عکس وضعیت
-      → نمایش وضعیت
 
-  English Commands:
-    .save photo
-      → Save timed/view-once media (reply)
-    .save photo on
-      → Enable always mode
-    .save photo off
-      → Disable always mode
-    .save photo status
-      → Show status
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: SAVE_TTL_MEDIA                                                                                                ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        save_ttl_media.py
+Display Name:       سیو عکس تایمردار
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:save\\s+photo|سیو\\s+عکس|ذخیره\\s+عکس)(?:\\s+(\\S+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .save photo
+    Description: Save timed/view-once media (reply)
+
+  ▸ .save photo on
+    Description: Enable always mode
+
+  ▸ .save photo off
+    Description: Disable always mode
+
+  ▸ .save photo status
+    Description: Show status
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .سیو عکس
+    توضیحات: ذخیره عکس/ویدئو تایمردار (ریپلای)
+  ▸ .سیو عکس روشن
+    توضیحات: فعال‌سازی حالت همیشه روشن
+  ▸ .سیو عکس خاموش
+    توضیحات: غیرفعال‌سازی حالت همیشه روشن
+  ▸ .سیو عکس وضعیت
+    توضیحات: نمایش وضعیت
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │   🕒📸 **سیو تایمردار**  │
 ╰─────────────────────────╯
@@ -1780,34 +2840,68 @@ DESCRIPTION:
 📌 **نکته مهم:**
 این افزونه فقط روی مدیاهایی که **TTL** دارند (تایمردار/یک‌بار) حساس است.
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: song.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _refetch_message, save_ttl_media_cmd, save_ttl_media_auto_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: آهنگ
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .save photo, .save photo on, .save photo off, .save photo status
 
-CATEGORY: utility
+Q: How do I use .save photo?
+A: Save timed/view-once media (reply)
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .آهنگ <نام>
-      → جستجو و دانلود آهنگ از یوتیوب
-    .موزیک <نام>
-      → دستور جایگزین
-    .ترانه <نام>
-      → دستور فارسی دیگر
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .song <name>
-      → Search and download song from YouTube
-    .music <name>
-      → Alternative command
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: SONG                                                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        song.py
+Display Name:       آهنگ
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:song|آهنگ|موزیک|music|موسیقی|ترانه)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .song <name>
+    Description: Search and download song from YouTube
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .music <name>
+    Description: Alternative command
+    Syntax Note: REQUIRED parameters in < >
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .آهنگ <نام>
+    توضیحات: جستجو و دانلود آهنگ از یوتیوب
+  ▸ .موزیک <نام>
+    توضیحات: دستور جایگزین
+  ▸ .ترانه <نام>
+    توضیحات: دستور فارسی دیگر
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    🎵 **دانلود آهنگ**    │
 ╰─────────────────────────╯
@@ -1830,44 +2924,79 @@ DESCRIPTION:
 ├ `.موزیک محسن چاوشی`
 └ `.ترانه عارف قدیمی`
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: spam.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: song_download, _download_and_send_audio, _upload_to_telegram
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: اسپم
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .song <name>, .music <name>
 
-CATEGORY: tools
+Q: How do I use .song <name>?
+A: Search and download song from YouTube
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .اسپم <تعداد> <پیام>
-      → اسپم متن (مثال: .اسپم 5 سلام)
-    .اسپم <تعداد>
-      → اسپم پیام ریپلای شده
-    .اسپم مدیا <تعداد>
-      → اسپم مدیای ریپلای شده
-    .اسپم فایل <تعداد> <file_id>
-      → اسپم با فایل آیدی
-    .توقف اسپم
-      → توقف اسپم فعال
 
-  English Commands:
-    .spam <count> <message>
-      → Spam text message (e.g., .spam 5 hello)
-    .spam <count>
-      → Spam replied message
-    .spamm <count>
-      → Spam replied media
-    .spamfile <count> <file_id>
-      → Spam with file ID
-    .stopspam
-      → Stop active spam
 
-DESCRIPTION:
-------------------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: SPAM                                                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        spam.py
+Display Name:       اسپم
+Category:           tools
+Total Commands:     6
+Command Patterns:   ['^[./](?:spam|اسپم)(?:\\s+(\\d+))?(?:\\s+(.+))?$', '^[./](?:spamm|اسپم\\s+مدیا)(?:\\s+(\\d+))?$', '^[./](?:spamfile|اسپم\\s+فایل)(?:\\s+(\\d+))?(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .spam <count> <message>
+    Description: Spam text message (e.g., .spam 5 hello)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .spam <count>
+    Description: Spam replied message
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .spamm <count>
+    Description: Spam replied media
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .spamfile <count> <file_id>
+    Description: Spam with file ID
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .stopspam
+    Description: Stop active spam
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .اسپم <تعداد> <پیام>
+    توضیحات: اسپم متن (مثال: .اسپم 5 سلام)
+  ▸ .اسپم <تعداد>
+    توضیحات: اسپم پیام ریپلای شده
+  ▸ .اسپم مدیا <تعداد>
+    توضیحات: اسپم مدیای ریپلای شده
+  ▸ .اسپم فایل <تعداد> <file_id>
+    توضیحات: اسپم با فایل آیدی
+  ▸ .توقف اسپم
+    توضیحات: توقف اسپم فعال
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │       💥 **اسپم**       │
 ╰─────────────────────────╯
@@ -1899,32 +3028,58 @@ DESCRIPTION:
 • تاخیر بین پیام‌ها: ۱ ثانیه
 • پشتیبانی از همه انواع مدیا
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MESSAGING plugin
+✓ Works in: Groups
+✓ Usage: Use command to perform bulk operations
 
-================================================================================
-FILE: sticker_stealer.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: spam_handler, spam_media_handler, spam_file_handler, stop_spam_handler, spam_info_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: استیکر دزد
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .spam <count> <message>, .spam <count>, .spamm <count>, .spamfile <count> <file_id>, .stopspam
 
-CATEGORY: media
+Q: How do I use .spam <count> <message>?
+A: Spam text message (e.g., .spam 5 hello)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .استیکر دزد
-      → کپی کردن استیکر ریپلای‌شده داخل پک شخصی (Hybrid)
-    .بدزد
-      → دستور کوتاه (ریپلای روی استیکر)
-    .بردار
-      → نام قدیمی (همچنان فعال)
 
-  English Commands:
-    .steal
-      → Copy replied sticker into your personal pack (hybrid inline)
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: STICKER_STEALER                                                                                               ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        sticker_stealer.py
+Display Name:       استیکر دزد
+Category:           media
+Total Commands:     1
+Command Patterns:   ['^[./](?:steal|بردار|بدزد|استیکر\\s+(?:بردار|دزد))(?:\\s|$)']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .steal
+    Description: Copy replied sticker into your personal pack (hybrid inline)
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .استیکر دزد
+    توضیحات: کپی کردن استیکر ریپلای‌شده داخل پک شخصی (Hybrid)
+  ▸ .بدزد
+    توضیحات: دستور کوتاه (ریپلای روی استیکر)
+  ▸ .بردار
+    توضیحات: نام قدیمی (همچنان فعال)
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │   🧩🎴 **استیکر دزد**  │
 ╰─────────────────────────╯
@@ -1941,40 +3096,74 @@ DESCRIPTION:
 • این قابلیت فقط برای **استیکر** کار می‌کند (عکس/ویدیو نه)
 • اگر استیکر خیلی قدیمی باشد، ممکن است خطای *Reference Expired* بدهد؛ کافیست دوباره امتحان کنید
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: story_downloader.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: sticker_steal_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: دانلود استوری
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .steal
 
-CATEGORY: utility
+Q: How do I use .steal?
+A: Copy replied sticker into your personal pack (hybrid inline)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .استوری <username>
-      → دانلود همه استوری‌ها
-    .استوری <username> <number>
-      → دانلود استوری خاص
-    .استوری (ریپلای)
-      → دانلود استوری از کاربر ریپلای شده
-    .داستان <username>
-      → دستور جایگزین
 
-  English Commands:
-    .story <username>
-      → Download all stories
-    .story <username> <number>
-      → Download specific story
-    .story (reply)
-      → Download stories from replied user
-    .stories <username>
-      → Alternative command
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: STORY_DOWNLOADER                                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        story_downloader.py
+Display Name:       دانلود استوری
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:story|stories|استوری|داستان)(?:\\s+@?([\\w\\.]+))?(?:\\s+(\\d+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .story <username>
+    Description: Download all stories
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .story <username> <number>
+    Description: Download specific story
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
+
+  ▸ .story (reply)
+    Description: Download stories from replied user
+
+  ▸ .stories <username>
+    Description: Alternative command
+    Syntax Note: REQUIRED parameters in < >
+    Accepts: @username, user_id, or reply to message
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .استوری <username>
+    توضیحات: دانلود همه استوری‌ها
+  ▸ .استوری <username> <number>
+    توضیحات: دانلود استوری خاص
+  ▸ .استوری (ریپلای)
+    توضیحات: دانلود استوری از کاربر ریپلای شده
+  ▸ .داستان <username>
+    توضیحات: دستور جایگزین
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │ 📸 **دانلود استوری** │
 ╰─────────────────────────╯
@@ -1998,48 +3187,80 @@ DESCRIPTION:
 └ `.داستان @user`
 ⚠️ **توجه:** استوری‌های خصوصی قابل دانلود نیستند
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MEDIA DOWNLOAD plugin
+✓ Works in: Any chat
+✓ Usage: Send command with URL or reply to message containing URL
 
-================================================================================
-FILE: tabchi.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: story_download_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: تبچی
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .story <username>, .story <username> <number>, .story (reply), .stories <username>
 
-CATEGORY: utility
+Q: How do I use .story <username>?
+A: Download all stories
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .تبچی فعال
-      → فعالسازی تبچی
-    .تبچی غیرفعال
-      → غیرفعال کردن
-    .تبچی پیام
-      → تنظیم بنر (روی پیام ریپلای کنید)
-    .تبچی تنظیم <ثانیه>
-      → تنظیم فاصله زمانی
-    .تبچی وضعیت
-      → نمایش وضعیت
-    .تبچی لیست
-      → لیست تبچیهای فعال
 
-  English Commands:
-    .tabchi on
-      → Enable Tabchi
-    .tabchi off
-      → Disable Tabchi
-    .tabchi set
-      → Set banner (reply to message)
-    .tabchi interval <seconds>
-      → Set interval
-    .tabchi status
-      → Show status
-    .tabchi list
-      → List active Tabchis
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: TABCHI                                                                                                        ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        tabchi.py
+Display Name:       تبچی
+Category:           utility
+Total Commands:     5
+Command Patterns:   ['^[./](?:tabchi|تبچی)\\s+(on|off|فعال|غیرفعال)$', '^[./](?:tabchi|تبچی)\\s+(?:set|پیام)$', '^[./](?:tabchi|تبچی)\\s+(?:interval|تنظیم)\\s+(\\d+)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .tabchi on
+    Description: Enable Tabchi
+
+  ▸ .tabchi off
+    Description: Disable Tabchi
+
+  ▸ .tabchi set
+    Description: Set banner (reply to message)
+
+  ▸ .tabchi interval <seconds>
+    Description: Set interval
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .tabchi status
+    Description: Show status
+
+  ▸ .tabchi list
+    Description: List active Tabchis
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .تبچی فعال
+    توضیحات: فعالسازی تبچی
+  ▸ .تبچی غیرفعال
+    توضیحات: غیرفعال کردن
+  ▸ .تبچی پیام
+    توضیحات: تنظیم بنر (روی پیام ریپلای کنید)
+  ▸ .تبچی تنظیم <ثانیه>
+    توضیحات: تنظیم فاصله زمانی
+  ▸ .تبچی وضعیت
+    توضیحات: نمایش وضعیت
+  ▸ .تبچی لیست
+    توضیحات: لیست تبچیهای فعال
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │ 📢 **تبچی (پخش خودکار)** │
 ╰─────────────────────────╯
@@ -2068,30 +3289,65 @@ DESCRIPTION:
 ⚠️ **توجه:**
 حداقل فاصله: 30 ثانیه
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: text_format.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: tabchi_toggle_handler, tabchi_set_message_handler, tabchi_interval_handler, tabchi_status_handler, tabchi_list_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: فرمت متن
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .tabchi on, .tabchi off, .tabchi set, .tabchi interval <seconds>, .tabchi status
 
-CATEGORY: utility
+Q: How do I use .tabchi on?
+A: Enable Tabchi
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  English Commands:
-    .fmt set <format>
-      → Set formatting (e.g., bold)
-    .fmt clear
-      → Disable formatting
-    .fmt show
-      → Show current settings
-    .fmt help
-      → Show help
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-DESCRIPTION:
-------------------------------------------------------------
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: TEXT_FORMAT                                                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        text_format.py
+Display Name:       فرمت متن
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./]فرمت\\s+(بولد|ایتالیک|زیرخط|خط\u200c?خورده|کد|بلوک|اسپویلر|مخفی)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .fmt set <format>
+    Description: Set formatting (e.g., bold)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .fmt clear
+    Description: Disable formatting
+
+  ▸ .fmt show
+    Description: Show current settings
+
+  ▸ .fmt help
+    Description: Show help
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    ✨ **فرمت متن**     │
 ╰─────────────────────────╯
@@ -2120,34 +3376,63 @@ DESCRIPTION:
 پیام با `!!raw` شروع شود → بدون فرمت
 📌 **نکته:** فقط یک فرمت در هر لحظه فعال است
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: tiktok.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: fmt_set, fmt_clear, fmt_show, fmt_help, fmt_status
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
+Storage: Database-backed (persistent)
 
-FARSI NAME: تیک‌تاک
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .fmt set <format>, .fmt clear, .fmt show, .fmt help
 
-CATEGORY: utility
+Q: How do I use .fmt set <format>?
+A: Set formatting (e.g., bold)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .تیک <لینک>
-      → دانلود از تیک‌تاک (لینک | ریپلای به پیام حاوی لینک)
-    .تیکتاک <لینک>
-      → دستور جایگزین (لینک | ریپلای به پیام حاوی لینک)
-    .تیک‌تاک <لینک>
-      → دستور فارسی کامل (لینک | ریپلای به پیام حاوی لینک)
 
-  English Commands:
-    .tt <link>
-      → Download from TikTok (link | reply to message with link)
-    .tiktok <link>
-      → Alternative command (link | reply to message with link)
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: TIKTOK                                                                                                        ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        tiktok.py
+Display Name:       تیک‌تاک
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:tt|tiktok|تیکتاک|تیک|تیک\u200cتاک)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .tt <link>
+    Description: Download from TikTok (link | reply to message with link)
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .tiktok <link>
+    Description: Alternative command (link | reply to message with link)
+    Syntax Note: REQUIRED parameters in < >
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .تیک <لینک>
+    توضیحات: دانلود از تیک‌تاک (لینک | ریپلای به پیام حاوی لینک)
+  ▸ .تیکتاک <لینک>
+    توضیحات: دستور جایگزین (لینک | ریپلای به پیام حاوی لینک)
+  ▸ .تیک‌تاک <لینک>
+    توضیحات: دستور فارسی کامل (لینک | ریپلای به پیام حاوی لینک)
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │   🎵 **دانلود تیک‌تاک**   │
 ╰─────────────────────────╯
@@ -2168,30 +3453,56 @@ DESCRIPTION:
 ├ `.تیک https://vm.tiktok.com/...`
 └ `.تیکتاک https://www.tiktok.com/@user/video/...`
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MEDIA DOWNLOAD plugin
+✓ Works in: Any chat
+✓ Usage: Send command with URL or reply to message containing URL
 
-================================================================================
-FILE: time_date.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: tiktok_download
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: زمان و تاریخ
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .tt <link>, .tiktok <link>
 
-CATEGORY: utility
+Q: How do I use .tt <link>?
+A: Download from TikTok (link | reply to message with link)
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .ساعت
-      → نمایش ساعت جهانی فانتزی
-    .زمان
-      → نمایش ساعت جهانی فانتزی
 
-  English Commands:
-    .time
-      → Show fancy world clock
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: TIME_DATE                                                                                                     ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        time_date.py
+Display Name:       زمان و تاریخ
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:time|ساعت|زمان)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .time
+    Description: Show fancy world clock
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .ساعت
+    توضیحات: نمایش ساعت جهانی فانتزی
+  ▸ .زمان
+    توضیحات: نمایش ساعت جهانی فانتزی
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │    🕰️ **زمان و تاریخ**    │
 ╰─────────────────────────╯
@@ -2213,52 +3524,93 @@ DESCRIPTION:
 • نمایش ایموجی پرچم‌ها
 • ظاهر UI-First و جذاب
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: timename.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: time_handler
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: نام زمانی
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .time
 
-CATEGORY: utility
+Q: How do I use .time?
+A: Show fancy world clock
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .تایم روشن
-      → فعال کردن تایم‌نیم
-    .تایم خاموش
-      → غیرفعال کردن تایم‌نیم
-    .تایم فونت <نام>
-      → تغییر فونت
-    .تایم رندوم
-      → فونت تصادفی
-    .تایم منطقه <منطقه>
-      → تنظیم منطقه زمانی
-    .تایم نوع <HH:MM|hh:mm>
-      → تنظیم نوع ساعت
-    .تایم فونت‌ها
-      → لیست فونت‌ها
 
-  English Commands:
-    .timename on
-      → Enable TimeName
-    .timename off
-      → Disable TimeName
-    .timename font <name>
-      → Change font
-    .timename randomfont
-      → Random font
-    .timename tz <zone>
-      → Set timezone
-    .timename type <HH:MM|hh:mm>
-      → Set time format
-    .timename fonts
-      → List fonts
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: TIMENAME                                                                                                      ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        timename.py
+Display Name:       نام زمانی
+Category:           utility
+Total Commands:     1
+Command Patterns:   ['^[./](?:timename|تایم|تایم\u200cنیم|تایمنیم|زمان\u200cنام|زمان نام)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .timename on
+    Description: Enable TimeName
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+  ▸ .timename off
+    Description: Disable TimeName
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+  ▸ .timename font <name>
+    Description: Change font
+    Syntax Note: REQUIRED parameters in < >
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+  ▸ .timename randomfont
+    Description: Random font
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+  ▸ .timename tz <zone>
+    Description: Set timezone
+    Syntax Note: REQUIRED parameters in < >
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+  ▸ .timename type <HH:MM|hh:mm>
+    Description: Set time format
+    Syntax Note: REQUIRED parameters in < >, Alternative options with |
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+  ▸ .timename fonts
+    Description: List fonts
+    Time Format: s(seconds), m(minutes), h(hours), d(days)
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .تایم روشن
+    توضیحات: فعال کردن تایم‌نیم
+  ▸ .تایم خاموش
+    توضیحات: غیرفعال کردن تایم‌نیم
+  ▸ .تایم فونت <نام>
+    توضیحات: تغییر فونت
+  ▸ .تایم رندوم
+    توضیحات: فونت تصادفی
+  ▸ .تایم منطقه <منطقه>
+    توضیحات: تنظیم منطقه زمانی
+  ▸ .تایم نوع <HH:MM|hh:mm>
+    توضیحات: تنظیم نوع ساعت
+  ▸ .تایم فونت‌ها
+    توضیحات: لیست فونت‌ها
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │     🕰️ **تایم‌نیم**      │
 ╰─────────────────────────╯
@@ -2299,72 +3651,112 @@ DESCRIPTION:
 ├ بازیابی نام اصلی
 └ ادامه پس از ریستارت
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: voice_player.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: _get_cache, _timename_loop, _restore_original_name, timename_cmd, init_timename
+Framework: Telethon (Telegram MTProto)
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: پخش موسیقی ویس
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .timename on, .timename off, .timename font <name>, .timename randomfont, .timename tz <zone>
 
-CATEGORY: utility
+Q: How do I use .timename on?
+A: Enable TimeName
 
-USAGE:
-------------------------------------------------------------
+Q: How do I enable this feature?
+A: Use the command ending with 'on' (e.g., .pluginname on)
 
-  Farsi Commands:
-    .vplay <نام/لینک>
-      → جستجو و پخش در ویس چت
-    .vplay (ریپلای روی فایل موسیقی)
-      → پخش فایل موسیقی در ویس چت
-    .پخش ویس <نام/لینک>
-      → جستجو و پخش در ویس چت
-    .پخش ویس (ریپلای روی فایل موسیقی)
-      → پخش فایل موسیقی در ویس چت
-    .vpause
-      → توقف موقت
-    .مکث ویس
-      → توقف موقت
-    .vresume
-      → ادامه پخش
-    .ادامه ویس
-      → ادامه پخش
-    .vstop
-      → توقف کامل
-    .توقف ویس
-      → توقف کامل
-    .vskip
-      → رد کردن به بعدی
-    .بعدی ویس
-      → رفتن به آهنگ بعدی
-    .vqueue
-      → نمایش صف
-    .صف ویس
-      → نمایش صف
-    .vvol <0-200>
-      → تنظیم صدا
-    .صدا ویس <0-200>
-      → تنظیم صدا
+Q: How do I disable this feature?
+A: Use the command ending with 'off' or containing 'disable'
 
-  English Commands:
-    .vplay <name/url>
-      → Search and play in voice chat
-    .vplay (reply to audio file)
-      → Play replied audio in voice chat
-    .vpause
-      → Pause playback
-    .vresume
-      → Resume playback
-    .vstop
-      → Stop and leave
-    .vskip
-      → Skip to next
-    .vqueue
-      → Show queue
-    .vvol <0-200>
-      → Set volume
 
-DESCRIPTION:
-------------------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: VOICE_PLAYER                                                                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        voice_player.py
+Display Name:       پخش موسیقی ویس
+Category:           utility
+Total Commands:     7
+Command Patterns:   ['^[./](?:vplay|ویپلی|پخش\\s*ویس|پخش\\s*موزیک\\s*ویس|پخش\\s*آهنگ\\s*ویس)(?:\\s+(.+))?$', '^[./](?:vpause|ویپاز|مکث\\s*ویس|توقف\\s*موقت\\s*ویس)$', '^[./](?:vresume|ویرزوم|ادامه\\s*ویس|ادامه\\s*پخش\\s*ویس)$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .vplay <name/url>
+    Description: Search and play in voice chat
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .vplay (reply to audio file)
+    Description: Play replied audio in voice chat
+
+  ▸ .vpause
+    Description: Pause playback
+
+  ▸ .vresume
+    Description: Resume playback
+
+  ▸ .vstop
+    Description: Stop and leave
+
+  ▸ .vskip
+    Description: Skip to next
+
+  ▸ .vqueue
+    Description: Show queue
+
+  ▸ .vvol <0-200>
+    Description: Set volume
+    Syntax Note: REQUIRED parameters in < >
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .vplay <نام/لینک>
+    توضیحات: جستجو و پخش در ویس چت
+  ▸ .vplay (ریپلای روی فایل موسیقی)
+    توضیحات: پخش فایل موسیقی در ویس چت
+  ▸ .پخش ویس <نام/لینک>
+    توضیحات: جستجو و پخش در ویس چت
+  ▸ .پخش ویس (ریپلای روی فایل موسیقی)
+    توضیحات: پخش فایل موسیقی در ویس چت
+  ▸ .vpause
+    توضیحات: توقف موقت
+  ▸ .مکث ویس
+    توضیحات: توقف موقت
+  ▸ .vresume
+    توضیحات: ادامه پخش
+  ▸ .ادامه ویس
+    توضیحات: ادامه پخش
+  ▸ .vstop
+    توضیحات: توقف کامل
+  ▸ .توقف ویس
+    توضیحات: توقف کامل
+  ▸ .vskip
+    توضیحات: رد کردن به بعدی
+  ▸ .بعدی ویس
+    توضیحات: رفتن به آهنگ بعدی
+  ▸ .vqueue
+    توضیحات: نمایش صف
+  ▸ .صف ویس
+    توضیحات: نمایش صف
+  ▸ .vvol <0-200>
+    توضیحات: تنظیم صدا
+  ▸ .صدا ویس <0-200>
+    توضیحات: تنظیم صدا
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │  🎵 **پخش موسیقی ویس**  │
 ╰─────────────────────────╯
@@ -2406,32 +3798,59 @@ DESCRIPTION:
 ├ مطمئن شوید یوزربات داخل گروه است و اجازه ویس‌چت دارد
 └ اگر خطا ادامه داشت: `.vstop` سپس دوباره `.vplay`
 
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ General utility plugin
+✓ Refer to command descriptions above for specific usage
 
-================================================================================
-FILE: youtube.py
-================================================================================
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Key Functions: vplay_handler, vpause_handler, vresume_handler, vstop_handler, vskip_handler
+Execution: Asynchronous (non-blocking)
 
-FARSI NAME: یوتیوب
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .vplay <name/url>, .vplay (reply to audio file), .vpause, .vresume, .vstop
 
-CATEGORY: utility
+Q: How do I use .vplay <name/url>?
+A: Search and play in voice chat
 
-USAGE:
-------------------------------------------------------------
 
-  Farsi Commands:
-    .یوت <لینک>
-      → دانلود از یوتیوب
-    .یوت تنظیم <کیفیت>
-      → تنظیم کیفیت پیش‌فرض
 
-  English Commands:
-    .yt <link>
-      → Download from YouTube
-    .ytset <quality>
-      → Set default quality
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ PLUGIN: YOUTUBE                                                                                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-DESCRIPTION:
-------------------------------------------------------------
+📋 BASIC INFORMATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Plugin Name:        youtube.py
+Display Name:       یوتیوب
+Category:           utility
+Total Commands:     2
+Command Patterns:   ['^[./](?:ytset|تنظیم یوتیوب|یوت تنظیم)(?:\\s+(.+))?$', '^[./](?:yt|ytdl|یوت|یوتیوب)(?:\\s+(.+))?$']
+
+🔧 COMMAND SPECIFICATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ENGLISH COMMANDS:
+
+  ▸ .yt <link>
+    Description: Download from YouTube
+    Syntax Note: REQUIRED parameters in < >
+
+  ▸ .ytset <quality>
+    Description: Set default quality
+    Syntax Note: REQUIRED parameters in < >
+
+FARSI/PERSIAN COMMANDS:
+  ▸ .یوت <لینک>
+    توضیحات: دانلود از یوتیوب
+  ▸ .یوت تنظیم <کیفیت>
+    توضیحات: تنظیم کیفیت پیش‌فرض
+
+📖 DETAILED DESCRIPTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─────────────────────────╮
 │   📺 **دانلود یوتیوب**   │
 ╰─────────────────────────╯
@@ -2451,3 +3870,51 @@ DESCRIPTION:
 💡 **نمونه:**
 `.یوت https://youtu.be/...`
 `.یوت تنظیم 720p`
+
+💡 HOW TO USE THIS PLUGIN
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ This is a MEDIA DOWNLOAD plugin
+✓ Works in: Any chat
+✓ Usage: Send command with URL or reply to message containing URL
+
+⚙️ TECHNICAL IMPLEMENTATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Execution: Asynchronous (non-blocking)
+
+❓ COMMON QUESTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Q: What commands are available?
+A: Available commands: .yt <link>, .ytset <quality>
+
+Q: How do I use .yt <link>?
+A: Download from YouTube
+
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                             GENERAL FAQ                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+Q: What is a userbot?
+A: A Telegram userbot is a Python program that runs on your user account (not a bot account) to automate tasks and add features Telegram doesn't provide.
+
+Q: How do I install these plugins?
+A: Place all .py files in the plugins/ directory of your userbot installation, then restart the bot.
+
+Q: What does 'owner_only=True' mean?
+A: Only you (the account owner) can use these commands. Others cannot trigger them even if they try.
+
+Q: What permissions do I need?
+A: Depends on the plugin. Moderation plugins need admin rights, media downloaders need none.
+
+Q: Can I use multiple commands at once?
+A: No, each command runs separately. Wait for one to complete before starting another.
+
+Q: What is the '@register' decorator?
+A: It's how commands are registered with the bot. The pattern parameter defines what triggers the command.
+
+Q: Do these work in groups only?
+A: Most work everywhere. Check each plugin's 'Works In' section.
+
+Q: How do I troubleshoot errors?
+A: Check bot logs, verify permissions, ensure you're in the right chat type (group vs DM), and check syntax.
